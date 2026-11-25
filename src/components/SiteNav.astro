@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets'
+import logo from '../assets/mc-logo.png'
+import { nav, isActive } from '../nav'
+import { links } from '../site'
+import { icons } from './icons'
+
+const path = Astro.url.pathname
+---
+
+<nav class="site-nav" aria-label="Site">
+  <a class="site-nav-brand" href="/" aria-label="Mission Control home">
+    <Image src={logo} alt="" height={28} />
+  </a>
+
+  {/* Wide screens: links always shown. */}
+  <div class="site-nav-links site-nav-wide">
+    {
+      nav.map((item) => (
+        <a href={item.href} aria-current={isActive(path, item.match) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+    <a class="site-nav-discord" href={links.discord} target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icons.discord}></path></svg>
+      Discord
+    </a>
+  </div>
+
+  {/* Narrow screens: a menu button. A closed <details> hides its content, so it only wraps the mobile copy. */}
+  <details class="site-nav-menu">
+    <summary aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+    </summary>
+    <div class="site-nav-links">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={isActive(path, item.match) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a class="site-nav-discord" href={links.discord} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icons.discord}></path></svg>
+        Discord
+      </a>
+    </div>
+  </details>
+</nav>

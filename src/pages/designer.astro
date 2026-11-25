@@ -1,0 +1,84 @@
+---
+import Marketing from '../layouts/Marketing.astro'
+import Hero from '../components/Hero.astro'
+import LinkButton from '../components/LinkButton.astro'
+import { media } from '../site'
+
+const steps = [
+  { title: 'Place', text: 'Put spawners, regions, props and buildings straight onto the real map.' },
+  { title: 'Wire up', text: 'Connect objectives, triggers, results and dialogue in the editor panels.' },
+  { title: 'Test', text: 'Play the contract in game, adjust, and play again.' },
+  { title: 'Ship', text: 'Package the contract type build in your own mod, running on Mission Control.' },
+]
+
+const areas = [
+  { title: 'Encounters & Plots', text: 'Pick the map and plot, and lay out the encounter.', href: '/designer/guides/encounters/' },
+  { title: 'Lances & Spawners', text: 'Enemy, allied and player lances, where and when they arrive.', href: '/designer/guides/lances-and-spawners/' },
+  { title: 'Triggers & Results', text: 'React to what happens in the fight.', href: '/designer/guides/triggers-and-results/' },
+  { title: 'Dialogue', text: 'Cast, portraits and conversations mid-mission.', href: '/designer/guides/dialogue/' },
+  { title: 'Props & Buildings', text: 'Dress the map with props, buildings and dropships.', href: '/designer/guides/props-and-buildings/' },
+  { title: 'Reference', text: 'Every node, result and conditional in detail.', href: '/reference/nodes/' },
+]
+---
+
+<Marketing title="Designer" description="Designer is an in-game editor for building BattleTech contract types.">
+  <Hero media={media.designer} tone="designer" compact>
+    <p class="eyebrow eyebrow-designer">For creators</p>
+    <h1 class="hero-title"><strong>Designer</strong></h1>
+    <p class="hero-tagline">
+      Build your own BattleTech contract types inside the game. Place it, wire it up, play it.
+    </p>
+    <div class="actions">
+      <LinkButton href="/designer/getting-started/" variant="designer">Get started</LinkButton>
+      <LinkButton href="/download/#creator" icon="download">Creator download</LinkButton>
+    </div>
+  </Hero>
+
+  <main>
+    <section class="section">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-designer">How it works</p>
+        <h2>From an empty map to a playable contract</h2>
+        <p>No hand-written JSON. Designer writes the contract type build for you, and Mission Control runs it.</p>
+      </div>
+      <div class="steps">
+        {
+          steps.map((s) => (
+            <div class="card step">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" style="--accent: var(--designer)">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-designer">Guides</p>
+        <h2>Everything you can build</h2>
+      </div>
+      <div class="features">
+        {
+          areas.map((a) => (
+            <a class="card feature" href={a.href}>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section join">
+      <div class="section-head">
+        <h2>Make your first contract type</h2>
+        <p>The tutorial takes you from an empty map to playing your own contract.</p>
+      </div>
+      <div class="actions">
+        <LinkButton href="/designer/first-contract-type/" variant="designer">Start the tutorial</LinkButton>
+        <LinkButton href="/designer/getting-started/">Getting started</LinkButton>
+      </div>
+    </section>
+  </main>
+</Marketing>

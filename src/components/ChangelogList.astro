@@ -1,0 +1,54 @@
+---
+// The changelog index: every post in src/content/docs/changelog, newest first.
+// The date comes from each post's `description` ("Posted YYYY-MM-DD"), carried over from the old blog.
+import { getCollection } from 'astro:content'
+
+const posts = (await getCollection('docs', ({ id }) => id.startsWith('changelog/')))
+  .map((post) => ({
+    href: `/${post.id}/`,
+    title: post.data.title,
+    date: post.data.description?.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? '',
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date) || b.title.localeCompare(a.title, 'en', { numeric: true }))
+
+const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))]
+---
+
+{
+  years.map((year) => (
+    <section class="changelog-year">
+      <h2 id={`y${year}`}>{year}</h2>
+      <ul>
+        {posts
+          .filter((post) => post.date.startsWith(year))
+          .map((post) => (
+            <li>
+              <time datetime={post.date}>{post.date}</time>
+              <a href={post.href}>{post.title}</a>
+            </li>
+          ))}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .changelog-year ul {
+    list-style: none;
+    padding: 0;
+  }
+  .changelog-year li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .changelog-year time {
+    flex: none;
+    color: var(--text-faint);
+    font-size: var(--sl-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

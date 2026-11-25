@@ -1,0 +1,51 @@
+---
+// Starlight's sidebar with a section switcher on top. The sidebar only holds the current section
+// (see src/routeData.ts), so on small screens, where the header nav is hidden, this is how you change section.
+import Default from '@astrojs/starlight/components/Sidebar.astro'
+import { sections, sectionFor } from '../../sections'
+
+const current = sectionFor(Astro.url.pathname)
+---
+
+<nav class="section-switch md:sl-hidden" aria-label="Sections">
+  {
+    sections.map((section) => (
+      <a href={section.href} data-section={section.id} aria-current={section.id === current?.id ? 'page' : undefined}>
+        {section.label}
+      </a>
+    ))
+  }
+</nav>
+
+<Default />
+
+<style>
+  .section-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  /* Starlight's md:sl-hidden sits in a layer, so this unlayered rule has to hide itself on wide screens. */
+  @media (min-width: 50rem) {
+    .section-switch {
+      display: none;
+    }
+  }
+  .section-switch a {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text-dim);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .section-switch a[aria-current='page'] {
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+  }
+</style>

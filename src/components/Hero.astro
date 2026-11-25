@@ -1,0 +1,51 @@
+---
+// Full-height hero. Uses a muted video loop if one is configured, otherwise the poster still with a
+// slow pan, otherwise a gradient. Set media paths in src/site.ts.
+import type { HeroMedia } from '../site'
+
+type Props = { media: HeroMedia; tone?: 'mc' | 'designer' | 'both'; compact?: boolean }
+const { media, tone = 'both', compact = false } = Astro.props
+const hasVideo = Boolean(media.video1080)
+---
+
+<header
+  class:list={['hero', `hero-${tone}`, { 'hero-compact': compact, 'hero-still': !hasVideo && media.poster }]}
+  style={media.blur ? `--hero-blur: ${media.blur}px` : undefined}
+>
+  {
+    hasVideo ? (
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster={media.poster ?? undefined}
+        aria-hidden="true"
+      >
+        {media.video720 && <source src={media.video720} type="video/mp4" media="(max-width: 900px)" />}
+        <source src={media.video1080!} type="video/mp4" />
+      </video>
+    ) : media.poster ? (
+      <img class="hero-video hero-pan" src={media.poster} alt="" aria-hidden="true" />
+    ) : (
+      <div class="hero-video hero-gradient" aria-hidden="true" />
+    )
+  }
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-content">
+    <slot />
+  </div>
+</header>
+
+{
+  hasVideo && (
+    <script>
+      // Stay on the poster for reduced motion or data saver.
+      const video = document.querySelector<HTMLVideoElement>('.hero-video')
+      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+      if (video && (matchMedia('(prefers-reduced-motion: reduce)').matches || saveData)) video.pause()
+    </script>
+  )
+}

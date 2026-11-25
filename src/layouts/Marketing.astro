@@ -1,0 +1,39 @@
+---
+import '@fontsource/jura/300.css'
+import '@fontsource/jura/500.css'
+import '@fontsource-variable/inter'
+import '../styles/tokens.css'
+import '../styles/marketing.css'
+import SiteNav from '../components/SiteNav.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import { site } from '../site'
+
+type Props = { title?: string; description?: string }
+const title = Astro.props.title ? `${Astro.props.title} · ${site.name}` : site.title
+const description = Astro.props.description ?? site.description
+const canonical = new URL(Astro.url.pathname, site.url).href
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080a0e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <SiteNav />
+    <slot />
+    <SiteFooter />
+  </body>
+</html>

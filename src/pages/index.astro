@@ -1,0 +1,99 @@
+---
+import Marketing from '../layouts/Marketing.astro'
+import Hero from '../components/Hero.astro'
+import LinkButton from '../components/LinkButton.astro'
+import { links, media } from '../site'
+---
+
+<Marketing>
+  <Hero media={media.home}>
+    <p class="eyebrow">Mods for HBS BattleTech</p>
+    <h1 class="hero-title">
+      Play new contracts.<br /><strong>Build your own.</strong>
+    </h1>
+    <p class="hero-tagline">
+      <span class="nowrap">Mission Control</span> makes every contract play differently.{" "}
+      <span class="nowrap">Designer</span> lets you make your own contract types, inside the game.
+    </p>
+    <div class="actions">
+      <LinkButton href="/mission-control/" variant="mc">Mission Control</LinkButton>
+      <LinkButton href="/designer/" variant="designer">Designer</LinkButton>
+      <LinkButton href={links.trailer} icon="play">Watch the trailer</LinkButton>
+    </div>
+  </Hero>
+
+  <main>
+    <section class="section" id="products">
+      <div class="products">
+        <article class="card product product-mc">
+          <div class="product-media">Mission Control in action</div>
+          <p class="product-for">For players</p>
+          <h3>Mission Control</h3>
+          <p>
+            Extra lances, bigger maps, random spawns, new contract types and pilots who talk back. No two drops play
+            the same, and every feature can be tuned or switched off.
+          </p>
+          <ul class="ticks">
+            <li>Additional enemy and allied lances</li>
+            <li>Extended boundaries and random spawns</li>
+            <li>New contract types, including Blackout</li>
+            <li>Combat dialogue from your own pilots</li>
+          </ul>
+          <div class="actions">
+            <LinkButton href="/mission-control/" variant="mc">Explore Mission Control</LinkButton>
+            <LinkButton href="/download/" icon="download">Download</LinkButton>
+          </div>
+        </article>
+
+        <article class="card product product-designer">
+          <div class="product-media">Designer in use</div>
+          <p class="product-for">For creators</p>
+          <h3>Designer</h3>
+          <p>
+            An editor that runs inside BattleTech. Place spawns, regions and props on the real map, wire up objectives,
+            triggers and dialogue, then play what you made without leaving the game.
+          </p>
+          <ul class="ticks">
+            <li>Build contract types visually, on the map</li>
+            <li>Triggers, results and conditionals without hand-written JSON</li>
+            <li>Dialogue, props and buildings</li>
+            <li>Test in game, then ship it in your own mod</li>
+          </ul>
+          <div class="actions">
+            <LinkButton href="/designer/" variant="designer">Explore Designer</LinkButton>
+            <LinkButton href="/designer/getting-started/">Get started</LinkButton>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card showcase-strip">
+        <div>
+          <p class="eyebrow">Made with both</p>
+          <h2>Dead Claim</h2>
+          <p>
+            A new campaign built with Designer and running on Mission Control. Proof of what the tools can do, and a
+            whole new story to play.
+          </p>
+          <div class="actions">
+            <LinkButton href={links.deadClaim} variant="ghost">See Dead Claim</LinkButton>
+          </div>
+        </div>
+        <div class="product-media" style="--accent: var(--mc)">Dead Claim key art</div>
+      </div>
+    </section>
+
+    <section class="section join">
+      <div class="section-head">
+        <h2>Join the community</h2>
+        <p>Get help, share contract types and see what's coming next.</p>
+      </div>
+      <div class="actions">
+        <LinkButton href={links.discord} variant="mc" icon="discord">Join the Discord</LinkButton>
+        <LinkButton href={links.patreon} icon="heart">Support on Patreon</LinkButton>
+        <LinkButton href={links.githubMissionControl} icon="github">GitHub</LinkButton>
+      </div>
+    </section>
+  </main>
+</Marketing>

@@ -1,0 +1,62 @@
+---
+import Marketing from '../layouts/Marketing.astro'
+import LinkButton from '../components/LinkButton.astro'
+import { downloads, links } from '../site'
+import { latestRelease } from '../lib/releases'
+
+const player = await latestRelease(downloads.player)
+const creator = await latestRelease(downloads.creator)
+---
+
+<Marketing title="Download" description="Download Mission Control for playing, or Designer for building contract types.">
+  <main>
+    <section class="section" style="padding-top: 140px">
+      <div class="section-head">
+        <p class="eyebrow">Download</p>
+        <h2>Which one do you need?</h2>
+        <p>Playing contracts? Get Mission Control. Making them? Get the creator download, which includes Designer.</p>
+      </div>
+
+      <div class="downloads">
+        <article class="card download product-mc" id="player">
+          <p class="product-for" style="color: var(--mc)">For players</p>
+          <h3>Mission Control</h3>
+          <p class="download-version">Version {player.version}</p>
+          <ol>
+            <li>Install <a href={links.modtek} target="_blank" rel="noopener">ModTek</a>.</li>
+            <li>Unzip into <code>BATTLETECH/Mods/</code>.</li>
+            <li>Launch BattleTech and check Mission Control is enabled.</li>
+          </ol>
+          <div class="actions">
+            <LinkButton href={player.url} variant="mc" icon="download">Download Mission Control</LinkButton>
+            <LinkButton href={player.releasesUrl}>All releases</LinkButton>
+          </div>
+        </article>
+
+        <article class="card download product-designer" id="creator">
+          <p class="product-for" style="color: var(--designer)">For creators</p>
+          <h3>Designer</h3>
+          <p class="download-version">Version {creator.version} · needs Mission Control</p>
+          <ol>
+            <li>Install ModTek and Mission Control as above.</li>
+            <li>Unzip Designer into <code>BATTLETECH/Mods/</code>.</li>
+            <li>Copy <code>user.settings.json.example</code> to <code>user.settings.json</code> and point <code>DataDirectory</code> at your own mod's folder.</li>
+          </ol>
+          <div class="actions">
+            <LinkButton href={creator.url} variant="designer" icon="download">Download Designer</LinkButton>
+            <LinkButton href="/designer/getting-started/">Getting started</LinkButton>
+          </div>
+        </article>
+      </div>
+
+      <div class="card requirements">
+        <h2>Requirements</h2>
+        <p>
+          HBS BATTLETECH 1.9.1 and <a href={links.modtek} target="_blank" rel="noopener">ModTek</a>. See the
+          <a href="/mission-control/install/">install guide</a> for details and the
+          <a href="/changelog/">changelog</a> for what's new.
+        </p>
+      </div>
+    </section>
+  </main>
+</Marketing>

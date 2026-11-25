@@ -1,0 +1,40 @@
+---
+// A button link. With no href it shows the `soon` note if there is one; otherwise nothing on the
+// live site, and a dashed "link needed" placeholder in dev (set the link in src/site.ts).
+import { icons, type IconName } from './icons'
+
+type Props = {
+  href: string | null
+  variant?: 'mc' | 'designer' | 'ghost'
+  icon?: IconName
+  soon?: string
+  note?: string
+}
+
+const { href, variant = 'ghost', icon, soon, note } = Astro.props
+const external = href?.startsWith('http')
+const missing = !href && !soon
+---
+
+{
+  href ? (
+    <a class={`btn btn-${variant}`} href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+      {icon && (
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-icon">
+          <path fill="currentColor" d={icons[icon]} />
+        </svg>
+      )}
+      <slot />
+      {note && <span class="btn-note">{note}</span>}
+    </a>
+  ) : soon ? (
+    <span class={`btn btn-${variant} btn-soon`}>
+      <slot />
+      <span class="btn-note">{soon}</span>
+    </span>
+  ) : missing && import.meta.env.DEV ? (
+    <span class={`btn btn-${variant} btn-missing`} title="Set this link in src/site.ts">
+      <slot />
+    </span>
+  ) : null
+}

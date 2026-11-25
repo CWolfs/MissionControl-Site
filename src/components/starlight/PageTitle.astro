@@ -1,0 +1,46 @@
+---
+// Page title with a section eyebrow above it, matching the marketing pages.
+import { sectionFor } from '../../sections'
+
+const section = sectionFor(Astro.url.pathname)
+const { title, description } = Astro.locals.starlightRoute.entry.data
+// Changelog posts carry "Posted <date>" in their description, which the post itself already shows.
+const lede = section?.id === 'changelog' ? undefined : description
+---
+
+<header class="page-head">
+  {section && <p class="page-eyebrow">{section.label}</p>}
+  <h1 id="_top">{title}</h1>
+  {lede && <p class="page-lede">{lede}</p>}
+</header>
+
+<style>
+  .page-head {
+    margin-top: 0.5rem;
+  }
+  .page-eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--section);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    color: var(--sl-color-white);
+    text-wrap: balance;
+  }
+  .page-lede {
+    max-width: 44rem;
+    margin: 0.9rem 0 0;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    text-wrap: pretty;
+  }
+</style>

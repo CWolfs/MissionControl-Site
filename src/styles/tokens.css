@@ -1,0 +1,29 @@
+/* Shared design tokens for the marketing pages and the Starlight docs.
+   Mission Control is amber (its original brand colour), Designer is cyan. */
+:root {
+  --bg: #080a0e;
+  --bg-raised: #0f1319;
+  --bg-card: #141a22;
+  --line: #222a35;
+  --line-strong: #323d4c;
+  --text: #e9edf2;
+  --text-dim: #a6b0bd;
+  --text-faint: #7a8594;
+
+  --mc: #ffaa00;
+  --mc-soft: #ffc757;
+  --mc-ink: #1d1300;
+  --designer: #4fd1ff;
+  --designer-soft: #8fe2ff;
+  --designer-ink: #04121b;
+
+  --display: 'Jura', 'Inter Variable', system-ui, sans-serif;
+  --body: 'Inter Variable', system-ui, sans-serif;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1200px;
+  color-scheme: dark;
+  /* Always reserve the scrollbar's space, so moving between short and long pages doesn't shift the layout.
+     scrollbar-gutter alone doesn't take effect on the root while its overflow is visible. */
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}

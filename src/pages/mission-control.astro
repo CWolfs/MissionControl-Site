@@ -1,0 +1,114 @@
+---
+import Marketing from '../layouts/Marketing.astro'
+import Hero from '../components/Hero.astro'
+import LinkButton from '../components/LinkButton.astro'
+import { media } from '../site'
+
+const features = [
+  {
+    title: 'Additional Lances',
+    text: 'Extra enemy and allied lances join contracts, based on contract type, biome and difficulty.',
+    href: '/mission-control/features/additional-lances/',
+  },
+  {
+    title: 'Extended Lances',
+    text: 'Lances grow beyond four units, for vanilla spawns and Mission Control ones alike.',
+    href: '/mission-control/features/extended-lances/',
+  },
+  {
+    title: 'Random Spawns',
+    text: 'Player and enemy start positions move around, so you can’t learn a map by heart.',
+    href: '/mission-control/features/random-spawns/',
+  },
+  {
+    title: 'Extended Boundaries',
+    text: 'Contracts use far more of each map, up to its full playable area.',
+    href: '/mission-control/features/extended-boundaries/',
+  },
+  {
+    title: 'Dynamic Withdraw',
+    text: 'Pull out from the fight at a sensible extraction point instead of instantly.',
+    href: '/mission-control/features/dynamic-withdraw/',
+  },
+  {
+    title: 'Custom Contract Types',
+    text: 'Brand new contract types, including Blackout, built with Designer.',
+    href: '/mission-control/features/custom-contract-types/',
+  },
+  {
+    title: 'Story Maps, Reused',
+    text: 'Single player story maps open up for procedural contracts.',
+    href: '/mission-control/features/reuse-of-story-maps/',
+  },
+  {
+    title: 'Combat Dialogue',
+    text: 'Your own pilots speak up mid-fight, with dialogue that knows who they are.',
+    href: '/mission-control/features/combat-dialogue/',
+  },
+  {
+    title: 'AI Behaviours',
+    text: 'Allied lances that follow you and fight alongside you.',
+    href: '/mission-control/features/ai-behaviours/',
+  },
+  {
+    title: 'Per-Contract Overrides',
+    text: 'Tune any setting for a single contract or flashpoint.',
+    href: '/mission-control/features/per-contract-overrides/',
+  },
+  {
+    title: 'Quick Skirmish',
+    text: 'One click from the main menu into a random skirmish with your last lance.',
+    href: '/mission-control/features/quick-skirmish/',
+  },
+  {
+    title: 'Fully Configurable',
+    text: 'Every feature can be tuned or switched off. Used by big modpacks.',
+    href: '/mission-control/settings/',
+  },
+]
+---
+
+<Marketing title="Mission Control" description="Mission Control makes every BattleTech contract play differently.">
+  <Hero media={media.missionControl} tone="mc" compact>
+    <p class="eyebrow eyebrow-mc">For players</p>
+    <h1 class="hero-title"><strong>Mission Control</strong></h1>
+    <p class="hero-tagline">
+      More lances, bigger maps, new contract types and pilots with something to say. Every contract plays differently.
+    </p>
+    <div class="actions">
+      <LinkButton href="/download/" variant="mc" icon="download">Download</LinkButton>
+      <LinkButton href="/mission-control/install/">Install guide</LinkButton>
+    </div>
+  </Hero>
+
+  <main>
+    <section class="section" style="--accent: var(--mc)">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-mc">Features</p>
+        <h2>What Mission Control adds</h2>
+        <p>Each feature works on its own, and each one can be adjusted in the settings.</p>
+      </div>
+      <div class="features">
+        {
+          features.map((f) => (
+            <a class="card feature" href={f.href}>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section join">
+      <div class="section-head">
+        <h2>Ready to drop?</h2>
+        <p>Mission Control needs ModTek. The install guide takes a couple of minutes.</p>
+      </div>
+      <div class="actions">
+        <LinkButton href="/download/" variant="mc" icon="download">Download</LinkButton>
+        <LinkButton href="/mission-control/about/">Read the docs</LinkButton>
+      </div>
+    </section>
+  </main>
+</Marketing>

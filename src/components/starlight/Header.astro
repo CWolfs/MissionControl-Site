@@ -1,0 +1,82 @@
+---
+// Starlight's header, restyled to match the marketing nav: logo only, the site sections, search and socials.
+// Mirrors @astrojs/starlight/components/Header.astro (theme and language pickers dropped: dark only, English only).
+// `data-section` sets the page eyebrow colour in starlight.css (Designer and Reference pages go cyan).
+import { Image } from 'astro:assets'
+import Search from '@astrojs/starlight/components/Search.astro'
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro'
+import logo from '../../assets/mc-logo.png'
+import { nav, isActive } from '../../nav'
+import { sectionFor } from '../../sections'
+
+const path = Astro.url.pathname
+const section = sectionFor(path)
+---
+
+<div class="header" data-section={section?.id}>
+  <a class="brand" href="/" aria-label="Mission Control home">
+    <Image src={logo} alt="" height={28} />
+  </a>
+  <nav class="site-nav" aria-label="Site">
+    {
+      nav.map((item) => (
+        <a href={item.href} aria-current={isActive(path, item.match) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="sl-flex print:hidden search"><Search /></div>
+  <div class="sl-hidden md:sl-flex print:hidden social-icons"><SocialIcons /></div>
+</div>
+
+<style>
+  .header {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    height: 100%;
+  }
+  .brand {
+    display: flex;
+    flex: none;
+    line-height: 0;
+  }
+  .brand img {
+    width: auto;
+    height: 28px;
+  }
+  .site-nav {
+    display: none;
+    align-self: stretch;
+    gap: 1.75rem;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .site-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--text);
+  }
+  .search {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .social-icons {
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .site-nav {
+      display: flex;
+    }
+  }
+</style>
