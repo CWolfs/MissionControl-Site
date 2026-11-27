@@ -6,7 +6,7 @@ Increase the sizes of lances where it makes sense. For the vanilla game this doe
 
 This works for both vanilla spawn points for contract types and spawns created by Mission Control.
 
-Extended Lances can change the lance size of vanilla lance spawns and ones created with Mission Control's `Additional Lances` feature.
+Extended Lances can change the lance size of vanilla lance spawns and ones created with Mission Control's `Additional Lances` feature. If you want to limit or reduce the number of Additional Lances dropped by factions with larger lances (such as 6-unit ComStar Level IIs), see [Additional Lances - Faction and Lance Size Overrides](/mission-control/features/additional-lances/#faction-and-lance-size-overrides).
 
 Extended Lances is very flexible and allows for full control on how a player/modder wishes to extend a lance. You can extend it in four ways:
 

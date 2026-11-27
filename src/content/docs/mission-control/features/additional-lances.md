@@ -9,6 +9,7 @@ Additional enemy and ally lances can be spawned in all contract types based on c
 Lances are defined using a similar configuration to how they are defined in the contract `.json` files. They can be lances with specific mechs, or make use of tags for the game to select an appropriate lance. You can find some predefined lance files used by MC under the `lances` folder. You can create your own and they will be loaded. You can create a folder structure of lances for organisational purposes and they will be loaded without issue.
 
 - [Settings Breakdown](#settings-breakdown)
+- [Faction and Lance Size Overrides](#faction-and-lance-size-overrides)
 - [Lance Definition Breakdown](#lance-definition-breakdown)
 - [API access](#api-access)
 
@@ -40,6 +41,7 @@ Lances are defined using a similar configuration to how they are defined in the 
       },
     ],
     "Enemy": {
+      "Min": 0,
       "Max": 2,
       "ExcludeContractTypes": ["Rescue"],
       "ChanceToSpawn": 0.4,
@@ -48,6 +50,18 @@ Lances are defined using a similar configuration to how they are defined in the 
         "Suffix": "_Elite",
         "Overrides": {
           "ChanceToSpawn": 0.6
+        }
+      },
+      "FactionOverrides": {
+        "ComStar": {
+          "MaxMod": -1,
+          "OnlyWhenExtendedLancesActive": true
+        }
+      },
+      "LanceSizeOverrides": {
+        "6": {
+          "MaxMod": -1,
+          "OnlyWhenLargerThanOpposingLance": true
         }
       },
       "LancePool": {
@@ -117,10 +131,13 @@ Lances are defined using a similar configuration to how they are defined in the 
 
 | Path                   | Required? | Default           | Example                               | Details                                                                                |
 | ---------------------- | --------- | ----------------- | ------------------------------------- | -------------------------------------------------------------------------------------- |
-| `Max`                  | Optional  | `1`               | `3`                                   | Maximum number of lances to attempt to spawn                                           |
+| `Min`                  | Optional  | `0`               | `1`                                   | Minimum number of lances guaranteed to spawn (clamped to `Max`). Each lance above `Min` rolls against `ChanceToSpawn`          |
+| `Max`                  | Optional  | `0`               | `3`                                   | Maximum number of lances to attempt to spawn                                                                                   |
 | `ExcludeContractTypes` | Optional  | No contract types | Same as parent `ExcludeContractTypes` | Allows you to specifically exclude additional lances for a team based on contract type |
 | `ChanceToSpawn`        | Optional  | `0`               | `0.3`                                 | Float number from `0` to `1` to represent percentage. `1` being 100%                   |
-| `EliteLances`          | Optional  | None              | -                                     | Specifies is elite lances should spawn based on set conditions                         |
+| `EliteLances`          | Optional  | None              | -                                     | Specifies if elite lances should spawn based on set conditions                         |
+| `FactionOverrides`     | Optional  | Empty             | See [Faction and Lance Size Overrides](#faction-and-lance-size-overrides) | Optional per-difficulty overrides keyed by faction ID. Replaces any global `FactionOverrides` / `LanceSizeOverrides` for that faction on this difficulty |
+| `LanceSizeOverrides`   | Optional  | Empty             | See [Faction and Lance Size Overrides](#faction-and-lance-size-overrides) | Optional per-difficulty overrides keyed by resolved Extended Lance size (e.g. `"6"`). Replaces global `LanceSizeOverrides` for that size on this difficulty |
 | `LancePool`            | Optional  | Empty             | Same as parent `LancePool` example    | Additive process. Adds to the parent `LancePool`                                       |
 
 **EliteLances**
@@ -134,8 +151,75 @@ Lances are defined using a similar configuration to how they are defined in the 
 
 | Path            | Required? | Default | Example | Details                                                                                                             |
 | --------------- | --------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| `Min`           | Optional  | `0`     | `1`     | Overrides the generic `Min` setting. Minimum number of lances guaranteed to spawn                                   |
 | `Max`           | Optional  | `1`     | `3`     | Overrides the generic `Max` setting. Maximum number of lances to attempt to spawn                                   |
 | `ChanceToSpawn` | Optional  | `0`     | `0.3`   | Overrides the generic `ChanceToSpawn` setting. Float number from `0` to `1` to represent percentage. `1` being 100% |
+
+## Faction and Lance Size Overrides
+
+You can adjust Additional Lance `Min` and `Max` counts per faction or per resolved [Extended Lances](/mission-control/features/extended-lances/) lance size. This is useful both for rebalancing factions that drop larger lances (for example reducing 6-unit ComStar or Word of Blake Level IIs by 1 support lance so they do not flood the map with 12 extra units) and for general faction flavour (for example capping Pirates or guaranteeing a support lance for a major faction).
+
+The simplest place to configure these is globally under `AdditionalLances` in `settings.json` (or `settings.modpack.json` / `settings.user.json`), so you do not need to duplicate the same rules across every `DifficultyX.json` file:
+
+```json
+"AdditionalLances": {
+  "FactionOverrides": {
+    "ComStar": {
+      "MaxMod": -1,
+      "OnlyWhenExtendedLancesActive": true
+    },
+    "WordOfBlake": {
+      "Max": 1
+    },
+    "AuriganPirates": {
+      "Enemy": { "Max": 1 },
+      "Allies": { "Max": 0 }
+    },
+    "ClanWolf": {
+      "Min": 1,
+      "Max": 1
+    }
+  },
+  "LanceSizeOverrides": {
+    "6": {
+      "MaxMod": -1,
+      "OnlyWhenLargerThanOpposingLance": true
+    }
+  }
+}
+```
+
+Faction keys match the `Name` property from `Faction.json` (the same faction IDs listed under [Extended Lances - Faction Ids](/mission-control/features/extended-lances/#faction-ids)), matched case-insensitively. `LanceSizeOverrides` keys are the resolved Extended Lance size as a string (such as `"5"` or `"6"`), so any faction configured in `ExtendedLances.LanceSizes["6"]` or given a per-contract `ExtendedLances` size override of `6` is matched automatically without repeating every faction name.
+
+### Override Properties
+
+| Property                          | Required? | Default   | Example        | Details                                                                                                                                                                                                                                     |
+| --------------------------------- | --------- | --------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Min`                             | Optional  | Inherited | `1`            | Sets the minimum number of additional lances guaranteed to spawn (clamped to the resolved `Max`). Any lances between `Min` and `Max` still roll against `ChanceToSpawn`                                                                     |
+| `Max`                             | Optional  | Inherited | `1`            | Overrides the resolved `Max` (applied after `EliteLances.Overrides["Max"]`)                                                                                                                                                                 |
+| `MaxMod`                          | Optional  | None      | `-1`           | Adds a relative adjustment to the resolved `Max` (e.g. `-1` turns `Max: 2` into `1` and `Max: 1` into `0`). Applied after `Max` if both are specified, and clamped to at least `0`                                                          |
+| `OnlyWhenExtendedLancesActive`    | Optional  | `false`   | `true`         | Only applies the override when Extended Lances is active for this team (resolved lance size `> 4`). Automatically skips if Extended Lances is disabled or overridden to `4` for the contract                                                |
+| `OnlyWhenLargerThanOpposingLance` | Optional  | `false`   | `true`         | Only applies the override when this team's resolved Extended Lance size is strictly larger than the opposing team's resolved Extended Lance size (e.g. ComStar `6` vs Davion `4`, but not ComStar `6` vs Word of Blake `6`)                |
+| `OnlyWhenLargerThanPlayerDrop`    | Optional  | `false`   | `true`         | Only applies the override when this team's resolved Extended Lance size is strictly larger than the player's total deployed unit count. Note: in Bigger Drops modpacks where players drop 6-8+ units, prefer `OnlyWhenExtendedLancesActive` or `OnlyWhenLargerThanOpposingLance` |
+| `Enemy`                           | Optional  | None      | `{ "Max": 1 }` | Global `settings.json` only. Team-specific settings for enemy (`targetTeam`) additional lances. Any omitted fields inherit from the parent entry                                                                                            |
+| `Allies`                          | Optional  | None      | `{ "Max": 0 }` | Global `settings.json` only. Team-specific settings for ally (`employerTeam`) additional lances. Any omitted fields inherit from the parent entry                                                                                           |
+
+### Precedence and Edge Cases
+
+- **Resolution order (highest priority first):**
+  1. API overrides (`MissionControl.Instance.API.SetOverriddenAdditionalLances`)
+  2. Per-contract overrides (`AdditionalLances.EnemyLanceCount` / `AllyLanceCount`)
+  3. Debug override (`Debug.AdditionalLancesEnemyLanceCount`)
+  4. Per-difficulty `FactionOverrides` (in `DifficultyX.json` / `General.json`)
+  5. Global `FactionOverrides` (in `settings.json`)
+  6. Per-difficulty `LanceSizeOverrides` (in `DifficultyX.json` / `General.json`)
+  7. Global `LanceSizeOverrides` (in `settings.json`)
+  8. `EliteLances.Overrides` (`Min` / `Max`)
+  9. Base `DifficultyX.json` / `General.json` `Min` / `Max`
+- **Difficulty profiles with `Max: 0`:** Global overrides in `settings.json` will not enable spawns on difficulty profiles where the team's `Max` (after `EliteLances` overrides) is `0` (such as `Enemy` in `Difficulty1.json` and `Difficulty2.json`). To opt in on a `Max: 0` difficulty profile, define the override directly in that difficulty file's `FactionOverrides` or `LanceSizeOverrides`.
+- **Cancelling a global override on a specific difficulty:** Adding an empty entry such as `"ComStar": {}` inside a difficulty file's `FactionOverrides` (or `"6": {}` in `LanceSizeOverrides`) suppresses lower-priority overrides for that difficulty.
+- **Interaction with `MatchAllyLanceCountToEnemy`:** When `MatchAllyLanceCountToEnemy` is `true`, allies match the enemy count exactly if no ally faction or lance size override applies. If an ally override does apply, the matched count is clamped to the ally's resolved `[Min, Max]` bounds.
+- **`settings.modpack.json` and `settings.user.json`:** Following the same behaviour as `ExtendedLances.LanceSizes`, specifying `AdditionalLances.FactionOverrides` or `AdditionalLances.LanceSizeOverrides` in a settings override file replaces that entire dictionary rather than merging individual keys.
 
 ## Lance Definition Breakdown
 
