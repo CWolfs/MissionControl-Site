@@ -17,8 +17,7 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en-GB' } },
       customCss: [
-        '@fontsource/jura/500.css',
-        '@fontsource-variable/inter',
+        './src/styles/fonts.css',
         './src/styles/tokens.css',
         './src/styles/starlight.css',
       ],
@@ -31,6 +30,7 @@ export default defineConfig({
       lastUpdated: true,
       routeMiddleware: './src/routeData.ts',
       components: {
+        Head: './src/components/starlight/Head.astro',
         Header: './src/components/starlight/Header.astro',
         Sidebar: './src/components/starlight/Sidebar.astro',
         PageTitle: './src/components/starlight/PageTitle.astro',

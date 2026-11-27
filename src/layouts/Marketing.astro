@@ -1,7 +1,8 @@
 ---
-import '@fontsource/jura/300.css'
-import '@fontsource/jura/500.css'
-import '@fontsource-variable/inter'
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import jura300LatinWoff2 from '@fontsource/jura/files/jura-latin-300-normal.woff2?url'
+import jura500LatinWoff2 from '@fontsource/jura/files/jura-latin-500-normal.woff2?url'
+import '../styles/fonts.css'
 import '../styles/tokens.css'
 import '../styles/marketing.css'
 import SiteNav from '../components/SiteNav.astro'
@@ -19,6 +20,9 @@ const canonical = new URL(Astro.url.pathname, site.url).href
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="font" type="font/woff2" href={interLatinWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jura300LatinWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jura500LatinWoff2} crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#080a0e" />

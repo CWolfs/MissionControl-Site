@@ -1,0 +1,9 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro'
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import jura500LatinWoff2 from '@fontsource/jura/files/jura-latin-500-normal.woff2?url'
+---
+
+<Default />
+<link rel="preload" as="font" type="font/woff2" href={interLatinWoff2} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={jura500LatinWoff2} crossorigin />
