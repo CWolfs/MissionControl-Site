@@ -55,6 +55,7 @@ export default defineConfig({
             'designer/getting-started',
             'designer/interface',
             'designer/first-contract-type',
+            { label: 'MC Prop Studio', items: [{ autogenerate: { directory: 'designer/prop-studio' } }] },
             { label: 'Guides', items: [{ autogenerate: { directory: 'designer/guides' } }] },
             'designer/shipping',
           ],

@@ -14,6 +14,7 @@ export const links = {
   patreon: 'https://www.patreon.com/cwolfs',
   githubMissionControl: 'https://github.com/CWolfs/MissionControl',
   githubDesigner: 'https://github.com/CWolfs/Designer',
+  githubPropStudio: 'https://github.com/CWolfs/Designer-Prop-Studio',
   modtek: 'https://github.com/BattletechModders/ModTek/releases',
   deadClaim: 'https://deadclaim.pages.dev',
   trailer: null as string | null,
