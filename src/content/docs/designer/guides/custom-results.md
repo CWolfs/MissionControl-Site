@@ -147,6 +147,7 @@ Dropdown and dropdown-list fields can pull their entries from either a **built-i
 | `Chunks` | Chunks in the current contract | Yes |
 | `LanceSpawners` | Lance spawner nodes in the current contract | Yes |
 | `Dialogues` | Dialogue nodes in the current contract | Yes |
+| `AutoCompleteDialogues` | `Default autocomplete dialogue` (`""`) plus Simple Dialogue nodes in the current contract | Yes |
 | `DialogueSequences` | Dialogue Sequence nodes in the current contract | Yes |
 | `Objectives` | Objective nodes in the current contract | Yes |
 | `ContractObjectives` | Global Contract Objective entries in the current contract | Yes |
@@ -201,7 +202,7 @@ Entries in a JSON enum array can be plain strings or `{ "Label": "...", "Value":
 
 ## Conditional Visibility & State
 
-Use `VisibleWhen` and `InteractableWhen` to show, hide or disable rows dynamically as the user edits other fields. The Inspector layout reflows immediately when a condition changes, and values stored in hidden fields are preserved while you switch modes.
+Use `VisibleWhen` and `InteractableWhen` to show, hide or disable rows dynamically as the user edits other fields. The Inspector layout reflows immediately when a condition changes, and values stored in hidden fields are preserved in memory while you switch modes during an editing session. When you save to JSONC, fields whose `VisibleWhen` evaluates to `false` are omitted so the saved contract only includes fields relevant to the active mode (set `"AlwaysSerialise": true` on a field if it must always be written regardless of visibility).
 
 ### Condition Operators
 
