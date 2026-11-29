@@ -24,10 +24,6 @@ Changes applied to player-owned Mechs update both the active combat Mech and the
 | `Operation` | false | `Add` | `Add` adds each tag to the Mech's `MechTags`; `Remove` removes them (matched case-insensitively). |
 | `Tags` | true | `[]` | One or more Mech tags to add or remove. Blank entries are ignored and duplicates are deduplicated case-insensitively. |
 
-:::note[Legacy `Tag` property]
-Older contract builds using a single `"Tag": "my_tag"` string are still supported - Mission Control merges `"Tag"` into `"Tags"`, and Designer automatically migrates it to `"Tags"` when opened and saved.
-:::
-
 ## Examples
 
 ### Tag the Mech that entered a region

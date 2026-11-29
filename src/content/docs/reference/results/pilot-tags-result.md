@@ -24,10 +24,6 @@ In a SimGame campaign or career, matching player pilots are updated both in comb
 | `Operation` | false | `Add` | `Add` adds each tag to the pilot's `pilotTags`; `Remove` removes them (matched case-insensitively). |
 | `Tags` | true | `[]` | One or more pilot tags to add or remove. Blank entries are ignored and duplicates are deduplicated case-insensitively. |
 
-:::note[Legacy `Tag` property]
-Older contract builds using a single `"Tag": "my_tag"` string are still supported - Mission Control merges `"Tag"` into `"Tags"`, and Designer automatically migrates it to `"Tags"` when opened and saved.
-:::
-
 ## Examples
 
 ### Tag the attacking pilot on an event

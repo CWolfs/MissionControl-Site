@@ -340,7 +340,6 @@ Here is the full `Designer/data/DesignerItems/Results/Trigger/MechTags/info.json
       "Key": "Tags",
       "Label": "Tags",
       "Type": "TagList",
-      "LegacyJsonProperties": ["Tag"],
       "Placeholder": "Enter tag..."
     }
   ],
