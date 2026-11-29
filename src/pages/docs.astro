@@ -1,0 +1,82 @@
+---
+import Marketing from '../layouts/Marketing.astro'
+import LinkButton from '../components/LinkButton.astro'
+---
+
+<Marketing
+  title="Documentation"
+  description="Player documentation for Mission Control, creator documentation for Designer and MC Prop Studio, and the shared Contract Type Reference."
+>
+  <main>
+    <section class="section" style="padding-top: 140px">
+      <div class="section-head">
+        <p class="eyebrow">Documentation</p>
+        <h2>Pick where you want to start</h2>
+        <p>
+          Player guides for Mission Control, creator guides for Designer and MC Prop Studio, and the shared contract type
+          reference.
+        </p>
+      </div>
+
+      <div class="docs-hub">
+        <article class="card product product-mc">
+          <p class="product-for">For players</p>
+          <h3>Mission Control</h3>
+          <p>
+            Install Mission Control, configure every setting and explore how additional lances, extended boundaries,
+            random spawns and combat dialogue work.
+          </p>
+          <ul class="docs-links">
+            <li><a href="/mission-control/about/">About Mission Control</a></li>
+            <li><a href="/mission-control/install/">Install guide</a></li>
+            <li><a href="/mission-control/settings/">Settings reference</a></li>
+            <li><a href="/mission-control/features/additional-lances/">Features &amp; gameplay</a></li>
+            <li><a href="/mission-control/content/procedural-contract-types/">Contract types</a></li>
+          </ul>
+          <div class="actions">
+            <LinkButton href="/mission-control/about/" variant="mc">Mission Control docs</LinkButton>
+          </div>
+        </article>
+
+        <article class="card product product-designer">
+          <p class="product-for">For creators</p>
+          <h3>Designer &amp; Prop Studio</h3>
+          <p>
+            Build custom contract types visually inside BattleTech with Designer, and prepare custom 3D models with the
+            standalone MC Prop Studio app.
+          </p>
+          <ul class="docs-links">
+            <li><a href="/designer/getting-started/">Getting started with Designer</a></li>
+            <li><a href="/designer/first-contract-type/">Your first contract type</a></li>
+            <li><a href="/designer/prop-studio/overview/">MC Prop Studio (custom 3D props)</a></li>
+            <li><a href="/designer/guides/props-and-buildings/">Props &amp; Buildings</a></li>
+            <li><a href="/designer/guides/custom-results/">Custom Results (JSON)</a></li>
+          </ul>
+          <div class="actions">
+            <LinkButton href="/designer/getting-started/" variant="designer">Designer docs</LinkButton>
+            <LinkButton href="/designer/prop-studio/overview/">MC Prop Studio</LinkButton>
+          </div>
+        </article>
+
+        <article class="card product product-ref">
+          <p class="product-for">Shared reference</p>
+          <h3>Contract Reference</h3>
+          <p>
+            Detailed schemas for every contract type build property, Chunk, Node, Trigger, Result, Conditional, Plot,
+            Override and AI Order - checked against Mission Control's source.
+          </p>
+          <ul class="docs-links">
+            <li><a href="/reference/contract-type-builds/overview/">Contract type builds</a></li>
+            <li><a href="/reference/chunks/">Chunks</a> &amp; <a href="/reference/nodes/">Nodes</a></li>
+            <li><a href="/reference/triggers/">Triggers</a></li>
+            <li><a href="/reference/results/complete-objective-result/">Results</a></li>
+            <li><a href="/reference/conditionals/always-true-conditional/">Conditionals</a></li>
+          </ul>
+          <div class="actions">
+            <LinkButton href="/reference/nodes/">Browse reference</LinkButton>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</Marketing>

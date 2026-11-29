@@ -17,7 +17,7 @@ const path = Astro.url.pathname
   <div class="site-nav-links site-nav-wide">
     {
       nav.map((item) => (
-        <a href={item.href} aria-current={isActive(path, item.match) ? 'page' : undefined}>
+        <a href={item.href} aria-current={isActive(path, item) ? 'page' : undefined}>
           {item.label}
         </a>
       ))
@@ -36,7 +36,7 @@ const path = Astro.url.pathname
     <div class="site-nav-links">
       {
         nav.map((item) => (
-          <a href={item.href} aria-current={isActive(path, item.match) ? 'page' : undefined}>
+          <a href={item.href} aria-current={isActive(path, item) ? 'page' : undefined}>
             {item.label}
           </a>
         ))

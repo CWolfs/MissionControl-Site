@@ -610,6 +610,38 @@ a.feature:hover {
   margin-bottom: 26px;
 }
 
+/* Docs hub */
+.docs-hub {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.product-ref {
+  --accent: var(--text-dim);
+}
+
+.docs-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.docs-links a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.docs-links a:hover {
+  color: #ffffff;
+  border-bottom-color: var(--accent, var(--text));
+}
+
 /* Download */
 .downloads {
   display: grid;
@@ -718,6 +750,12 @@ a.feature:hover {
 
 .site-footer-cols a:hover {
   color: var(--text);
+}
+
+@media (max-width: 980px) {
+  .docs-hub {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 860px) {

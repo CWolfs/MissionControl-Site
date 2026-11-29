@@ -20,7 +20,7 @@ const section = sectionFor(path)
   <nav class="site-nav" aria-label="Site">
     {
       nav.map((item) => (
-        <a href={item.href} aria-current={isActive(path, item.match) ? 'page' : undefined}>
+        <a href={item.href} aria-current={isActive(path, item) ? 'page' : undefined}>
           {item.label}
         </a>
       ))

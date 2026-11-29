@@ -1,51 +1,82 @@
 ---
-// Starlight's sidebar with a section switcher on top. The sidebar only holds the current section
-// (see src/routeData.ts), so on small screens, where the header nav is hidden, this is how you change section.
+// Starlight's sidebar with a persistent section switcher at the top. The sidebar only holds the current section
+// (see src/routeData.ts), so this lets readers jump between Mission Control docs, Designer docs and Reference
+// in one click on both desktop and mobile without bouncing back through marketing pages.
 import Default from '@astrojs/starlight/components/Sidebar.astro'
 import { sections, sectionFor } from '../../sections'
 
 const current = sectionFor(Astro.url.pathname)
+const docSections = sections.filter((s) => s.id === 'mission-control' || s.id === 'designer' || s.id === 'reference')
+const mobileExtraSections = sections.filter((s) => s.id === 'changelog' || s.id === 'support')
 ---
 
-<nav class="section-switch md:sl-hidden" aria-label="Sections">
-  {
-    sections.map((section) => (
-      <a href={section.href} data-section={section.id} aria-current={section.id === current?.id ? 'page' : undefined}>
-        {section.label}
-      </a>
-    ))
-  }
+<nav class="section-switch" aria-label="Documentation sections">
+  <p class="section-switch-label">Docs</p>
+  <div class="section-switch-list">
+    {
+      docSections.map((section) => (
+        <a href={section.href} data-section={section.id} aria-current={section.id === current?.id ? 'page' : undefined}>
+          {section.label}
+        </a>
+      ))
+    }
+    {
+      mobileExtraSections.map((section) => (
+        <a
+          class="mobile-only"
+          href={section.href}
+          data-section={section.id}
+          aria-current={section.id === current?.id ? 'page' : undefined}
+        >
+          {section.label}
+        </a>
+      ))
+    }
+  </div>
 </nav>
 
 <Default />
 
 <style>
   .section-switch {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
     margin-bottom: 1.25rem;
-    padding-bottom: 1.25rem;
+    padding-bottom: 1rem;
     border-bottom: 1px solid var(--line);
   }
-  /* Starlight's md:sl-hidden sits in a layer, so this unlayered rule has to hide itself on wide screens. */
-  @media (min-width: 50rem) {
-    .section-switch {
-      display: none;
-    }
+  .section-switch-label {
+    margin: 0 0 0.45rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .section-switch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
   .section-switch a {
-    padding: 0.35rem 0.8rem;
-    border: 1px solid var(--line);
+    display: block;
+    padding: 0.36em 0.65rem;
     border-radius: 6px;
     color: var(--text-dim);
-    font-size: var(--sl-text-sm);
+    font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
+    transition: color 140ms ease, background 140ms ease;
   }
-  .section-switch a[aria-current='page'] {
-    border-color: transparent;
+  .section-switch a:hover {
+    color: var(--text);
+  }
+  .section-switch a[aria-current='page'],
+  .section-switch a[aria-current='page']:hover {
     background: rgba(255, 255, 255, 0.07);
     color: #ffffff;
+  }
+  @media (min-width: 50rem) {
+    .section-switch a.mobile-only {
+      display: none;
+    }
   }
 </style>

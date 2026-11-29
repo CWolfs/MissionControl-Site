@@ -7,10 +7,10 @@ Always use British (UK) English in all copy.
 ## Stack
 
 - Astro + Starlight. Static output in `dist/`, deployed to Cloudflare Pages (build `npm run build`, output `dist`).
-- Marketing pages are plain Astro pages in `src/pages/` using `src/layouts/Marketing.astro`: `/`, `/mission-control`, `/designer`, `/download`.
+- Marketing pages are plain Astro pages in `src/pages/` using `src/layouts/Marketing.astro`: `/`, `/mission-control`, `/designer`, `/docs`, `/download`.
 - Everything else is Starlight docs in `src/content/docs/`. The sidebar is set in `astro.config.mjs`.
 - Dark only. Shared tokens are in `src/styles/tokens.css`. Mission Control is amber (`--mc`), Designer is cyan (`--designer`). `src/styles/starlight.css` maps the tokens onto Starlight, and `src/styles/marketing.css` styles the marketing pages.
-- Starlight overrides are in `src/components/starlight/`: a `Header` matching the marketing nav, a `Sidebar` with a mobile section switcher, a `PageTitle` with a section eyebrow, a dark-only `ThemeProvider`, and the theme picker removed.
+- Starlight overrides are in `src/components/starlight/`: a `Header` matching the marketing nav, a `Sidebar` with a persistent docs section switcher (`Mission Control`, `Designer`, `Reference` on desktop and mobile, plus `Changelog` and `Support` on mobile), a `PageTitle` with a section eyebrow, a dark-only `ThemeProvider`, and the theme picker removed.
 - The docs are split into sections (`src/sections.ts`): Mission Control, Designer, Reference, Changelog, Support. `src/routeData.ts` (Starlight route middleware) trims the sidebar to the current section's group, so a new top-level sidebar group needs an entry there. The header's `data-section` sets `--section` in `starlight.css`: amber for Mission Control, Changelog and Support, cyan for Designer and Reference.
 - The docs interface is deliberately greyscale (modelled on Linear, Vercel and Zed's docs). `--section` is only used for the page eyebrow. The current page is a neutral pill, links are text-coloured with an underline, and asides are neutral bordered boxes where only the icon and title carry colour. Don't add coloured side bars, tinted fills or background glows.
 
