@@ -1,17 +1,17 @@
 ---
 slug: changelog/release-1.6.0
 title: "Release v1.6.0"
-description: "Posted 2026-11-27"
+description: "Posted 2026-11-29"
 sidebar:
   order: 0
   label: "v1.6.0"
 ---
 
-<p class="post-date">2026-11-27</p>
+<p class="post-date">2026-11-29</p>
 
 This release is the biggest update to Mission Control so far. It's been over three years since v1.5.2 and almost all of that work has gone into the custom contract type system - getting Mission Control ready for the [Mission Control Designer](/designer/), which is released alongside this version. The Designer itself has been 8 years in the making, and it's taken a huge amount of time and effort to build from scratch and finally get into your hands.
 
-Mission Control v1.6.0 adds custom buildings, structures, destructibles and dropships, lots of new objectives, results and conditionals, artillery, dialogue decisions, patrol routes and the ability for other mods to ship their own Mission Control data. For players, it brings Extended Boundaries v2, a better Dynamic Withdraw and a good few bug fixes. In particular, this release finally tackles the long-standing Random Spawns and Bigger Drops bugs that have plagued players for years - units spawning half in the ground, stranded on cliffs, dropped in deep water or the second player lance spawning isolated on its own.
+Mission Control v1.6.0 adds custom buildings, structures, destructibles and dropships (including runtime vanilla props and custom `.glb`/`.obj` 3D models with [MC Prop Studio](/designer/prop-studio/overview/)), lots of new objectives, results and conditionals, artillery, dialogue decisions, patrol routes and the ability for other mods to ship their own Mission Control data. For players and modpack authors, it brings Extended Boundaries v2, a better Dynamic Withdraw, faction and lance size overrides for Additional Lances and a good few bug fixes. In particular, this release finally tackles the long-standing Random Spawns and Bigger Drops bugs that have plagued players for years - units spawning half in the ground, stranded on cliffs, dropped in deep water or the second player lance spawning isolated on its own.
 
 A big thank you to **DarkKhaos** for all his help with testing, feedback and discussions - it's made a real difference getting this release over the line. And thank you to everyone in the community for your support and patience through the three-year wait for MC v1.6.0 and the eight-year wait for the Designer - it's been a long road, and I hope it's been worth it.
 
@@ -30,13 +30,18 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 - [Full support for Mission Control Designer - the in-game custom contract type editor](/designer/)
   - Create, edit and test custom contract types visually in-game instead of writing contract type build files by hand
   - Ships alongside v1.6.0 as a separate mod - see the [Designer documentation](/designer/) to get started
+- [Full support for MC Prop Studio - the standalone desktop app for authoring custom BattleTech props](/designer/prop-studio/overview/)
+  - Import custom `.glb`, `.gltf`, `.obj` or `.zip` 3D models (or customise existing vanilla props) without needing Unity 2018.4, DinoFracture or hand-written JSON
+  - Scale props against real BattleTech mechs and 24 m hexes, auto-generate LODs, assign vanilla BattleTech materials or loose custom textures, place `BTLight` sources, decals and attached flimsies, and preview procedural building destruction live
+  - Saves straight to a mod's `mcData/props` folder with preview thumbnails for Designer - see the [MC Prop Studio documentation](/designer/prop-studio/overview/) to get started
 - [Contract Builder: Custom Buildings, Structures and Destructibles](https://github.com/CWolfs/MissionControl/issues/578)
   - Custom buildings - buildings that can be destroyed, used as objectives, used for pathfinding and have health and a name
   - Custom structures - indestructible things that affect pathfinding (e.g. a foundation to walk on or a wall to block your mechs)
   - Custom destructibles - the flimsy things you can destroy by walking through them
   - Mission Control ships with almost 500 vanilla props under the new `props` folder - buildings, foundations, walls, bridges, ramps, towers, military and industrial structures, fences, containers, vehicles, lampposts and more
   - Vanilla prop meshes, materials and textures are read straight from the game's own data at runtime, so they don't need to be exported or bundled into separate asset bundles
-  - Props can be scaled, grouped and can also use custom 3D models and materials from Unity asset bundles
+  - Props can be scaled, grouped and can load custom `.glb`, `.gltf` and `.obj` 3D models directly at runtime without needing Unity or asset bundles (Unity asset bundles are still supported if you need custom shaders, animations or VFX)
+  - Custom 3D props support vanilla BattleTech shaders and materials, embedded PBR or loose custom textures, LODs, model part filtering, `BTLight` sources and procedural building destruction with auto-generated fracture chunks and ruin shells
 - [Contract Builder: Props - Dropships](https://github.com/CWolfs/MissionControl/issues/645)
   - Supports the vanilla Leopard and Union dropships with a starting state (e.g. offscreen or landed)
 - [Contract Builder: Custom Dropship Landing Spot Node](https://github.com/CWolfs/MissionControl/issues/649), [Dropship Extraction Node](https://github.com/CWolfs/MissionControl/issues/647) and [Animate Dropship Result](https://github.com/CWolfs/MissionControl/issues/648)
@@ -65,6 +70,8 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Sets a specific behaviour tree on a team, lance or unit - either when it spawns or at any point in the contract
 - [Contract Builder: Contract Objective Support](https://github.com/CWolfs/MissionControl/issues/575)
   - Contract objectives can now be added to the encounter through the contract type build
+- [Contract Builder: `Autocomplete` CombatState Node](https://github.com/CWolfs/MissionControl/issues/700)
+  - Watches one or more objectives and automatically completes the remaining (or chosen) objectives once they reach the target status, with optional silent completion and custom end-of-mission dialogue overrides
 - Contract Builder: New Objectives
   - [`DestroyXUnits`](https://github.com/CWolfs/MissionControl/issues/566)
   - [`DestroyXDestructibles`](https://github.com/CWolfs/MissionControl/issues/572) - destroy a number, or percentage, of the destructibles in a region
@@ -74,6 +81,8 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - [`SetAllTeamsRelationship`](https://github.com/CWolfs/MissionControl/issues/610) - overrides the hostility matrix and forces a relationship until turned off
   - [`SwapTeams`](https://github.com/CWolfs/MissionControl/issues/611) - swaps two teams around in the contract. If used between Employer and Target, the Target will be your Employer in the results screen
   - [`CameraShake`](https://github.com/CWolfs/MissionControl/issues/639) - shakes the camera and can play an audio effect
+  - [`PilotTags`](https://github.com/CWolfs/MissionControl/issues/706) - adds or removes one or more pilot tags by triggering event, region, encounter tags, team or pilot ID, updating both combat and the SimGame roster
+  - [`MechTags`](https://github.com/CWolfs/MissionControl/issues/707) - adds or removes one or more Mech tags by triggering event, region, encounter tags, team or `MechDef` ID, persisting on player Mechs in the SimGame mech bay
   - `SetStat` and `SetTag` - set stats and tags in any scope including the Mission Control `Encounter` scope
   - [`DebugStatLogger`](https://github.com/CWolfs/MissionControl/issues/590) and [`DebugTagLogger`](https://github.com/CWolfs/MissionControl/issues/592) - print all, or specific, stats and tags to the logs
 - Contract Builder: New Conditionals
@@ -82,9 +91,14 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - [`EvaluateStat`](https://github.com/CWolfs/MissionControl/issues/589) and [`EvaluateTag`](https://github.com/CWolfs/MissionControl/issues/594) - check stats and tags in any scope
   - [`EvaluateReflectedValue`](https://github.com/CWolfs/MissionControl/issues/595) - pulls a value out of the incoming message and runs a basic comparison on it. This saves needing a specific conditional for every possible message
   - [`PlayerTonnage`](https://github.com/CWolfs/MissionControl/issues/577) - checks the tonnage the player dropped with
+  - [`TonnageByTag`](https://github.com/CWolfs/MissionControl/issues/688) - sums the chassis tonnage of units matching all specified encounter tags and compares it against a threshold
+  - [`TagsOnUnitDefs`](https://github.com/CWolfs/MissionControl/issues/689) - checks static unit definition tags (`MechTags`, `VehicleTags` or `TurretTags`) on units selected by a Lance Spawner or encounter tags
   - Added support for the vanilla [`CanUnitsSeeTargetUnits`](https://github.com/CWolfs/MissionControl/issues/613), [`CheckTimerObjective`](https://github.com/CWolfs/MissionControl/issues/615), [`DefendXUnitsStatus`](https://github.com/CWolfs/MissionControl/issues/617), [`DialoguePageIndexMatches`](https://github.com/CWolfs/MissionControl/issues/619), [`DialogueSequenceMatches`](https://github.com/CWolfs/MissionControl/issues/621), [`ObjectInvolved`](https://github.com/CWolfs/MissionControl/issues/623), [`SeeWhoIsAlive`](https://github.com/CWolfs/MissionControl/issues/625), [`TimerStatus`](https://github.com/CWolfs/MissionControl/issues/627), [`WhoDied`](https://github.com/CWolfs/MissionControl/issues/629) and [`WhoKilled`](https://github.com/CWolfs/MissionControl/issues/631) conditionals
 - [Contract Builder: `OnLanceDestroyed` Message](https://github.com/CWolfs/MissionControl/issues/598)
   - Vanilla BT never sent out a message when a lance was destroyed. Triggers can now listen for it
+- [Additional Lances: Faction and lance size overrides](https://github.com/CWolfs/MissionControl/issues/715)
+  - Adjust `Min`, `Max` and `MaxMod` per faction (`FactionOverrides`) or per resolved Extended Lances size (`LanceSizeOverrides`), globally in `settings.json` or per difficulty in `config/AdditionalLances`
+  - Supports `Enemy`/`Allies` splits and condition flags (`OnlyWhenExtendedLancesActive`, `OnlyWhenLargerThanOpposingLance`, `OnlyWhenLargerThanPlayerDrop`) - handy for rebalancing 6-unit ComStar / Word of Blake lances or adding faction flavour
 - [Extended Boundaries v2](https://github.com/CWolfs/MissionControl/issues/696)
   - Extended Boundaries could sometimes be a little buggy with how the boundary grew. The growth logic has been improved
   - v2 is now the default
@@ -122,6 +136,7 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 - [Contract Builder: `Delay` Result supports CompleteEarly and Cancel triggers](https://github.com/CWolfs/MissionControl/issues/597)
   - Complete the delay early and run its `Results`, or cancel it entirely and run nothing
 - [Contract Builder: `SetTeamByTag` Result now supports `AbstractActor` team transfers](https://github.com/CWolfs/MissionControl/issues/729)
+- Contract Builder: `TagUnitsInRegion` Result now supports tagging units (Mechs, vehicles and turrets) as well as buildings
 - [Contract Builder: `EndContractRetreat` Result supports overriding good faith / bad faith](https://github.com/CWolfs/MissionControl/issues/643)
 - [Contract Builder: Triggers support `TriggerOnlyOnce`](https://github.com/CWolfs/MissionControl/issues/682)
   - Triggers still only trigger once by default but can now be set to trigger multiple times
@@ -186,6 +201,8 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - An `ExecuteGameLogic` Result could never find the node by `EncounterGuid`
 - [Contract Builder: Fixed `EncounterObjectStateChangeMessage` double-publishing, `SetTeamByLanceSpawnerGuid`, `SetTeamByTag`, `TriggerResultAtRandom` and objective target result bugs](https://github.com/CWolfs/MissionControl/issues/728) (and [#724](https://github.com/CWolfs/MissionControl/issues/724), [#735](https://github.com/CWolfs/MissionControl/issues/735))
 - Contract Builder: Regions in chunks that are set to inactive are now also set to inactive
+- [Contract Builder: Building and destructible lookups missed Urban Warfare objects under `OBJECTS`](https://github.com/CWolfs/MissionControl/issues/741)
+  - Affects `DestroyXDestructibles`, `DestroyBuildingsAtLanceSpawns`, `TagUnitsInRegion` and `SetUnitsInRegionToBeTaggedObjectiveTargets` on Urban Warfare maps
 - Contract Builder: Stability fixes across props, custom buildings, dropships, artillery, decision dialogue, `SwapTeams` and `DestroyXDestructibles` objectives
 - [UI & Stability: Fixed contract type credits panel NREs and missing null guards across overrides, portraits and building destruction](https://github.com/CWolfs/MissionControl/issues/737) (and [#740](https://github.com/CWolfs/MissionControl/issues/740))
 - [Vanilla: `ContractObjectiveOverride`'s `isPrimary` was never applied to the objective](https://github.com/CWolfs/MissionControl/issues/680)
@@ -197,7 +214,7 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 
 - The website has been completely rebuilt. Mission Control and the [Designer](/designer/) now share the same website
 - All the old documentation and release posts have been moved over and the old links redirect to the new pages
-- Added Designer documentation
+- Added Designer and [MC Prop Studio](/designer/prop-studio/overview/) documentation, plus guides for Props & Buildings and JSON-defined custom items in Designer
 
 ## 🆙 Upgrade Instructions
 
@@ -232,6 +249,13 @@ This is a big update so replacing the whole folder is the safest approach.
 ### Update the settings.json
 
 Edit `settings.json` (and/or your `settings.user.json` / `settings.modpack.json` overrides) with the following:
+
+#### Under `AdditionalLances` add:
+
+```json
+"FactionOverrides": {},
+"LanceSizeOverrides": {}
+```
 
 #### Under `ExtendedBoundaries` add:
 
