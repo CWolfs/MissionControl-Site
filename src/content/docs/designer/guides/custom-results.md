@@ -1,45 +1,57 @@
 ---
-title: "Custom Results (JSON)"
-description: "Define new Designer Results, Inspector panels, context menu entries and tooltips purely in JSON without C# or Unity changes."
+title: "Custom Results, Conditionals & Nodes (JSON)"
+description: "Define new Designer Results, Conditionals, non-spatial Nodes, Inspector panels, context menu entries and tooltips purely in JSON without C# or Unity changes."
 sidebar:
   order: 6
 ---
 
-New Trigger Results in Designer do not need a C# class, a custom `InfoPanel` script or a Unity AssetBundle rebuild. You can declare a Result entirely in JSON - its context menu entry, Inspector controls, conditional visibility, shared dropdown enums, serialisation rules and in-game help tooltips - and Designer builds the Inspector panel at runtime.
+New Trigger Results, Conditionals and non-spatial Nodes in Designer do not need a C# class, a custom `InfoPanel` or inline builder script, or a Unity AssetBundle rebuild. You can declare them entirely in JSON - their context menu entry (or conditional dropdown entry), Inspector controls, conditional visibility, shared dropdown enums, serialisation rules and in-game help tooltips - and Designer builds the UI at runtime.
 
 Mission Control's [`MechTags`](/reference/results/mech-tags-result/) and [`PilotTags`](/reference/results/pilot-tags-result/) Results are both defined this way and serve as live reference examples inside `Designer/data/DesignerItems/`.
 
 :::note
-Designer only provides the visual editor UI and saves the JSON into your contract type build. Mission Control still needs a matching runtime `EncounterResult` (and `ResultsBuilder` entry) to execute the Result in combat.
+Designer only provides the visual editor UI and saves the JSON into your contract type build. Mission Control still needs a matching runtime implementation (`ResultsBuilder`, `ConditionalBuilder`, or `NodeBuilder`) to execute the item in combat. Nodes that need custom 3D map gizmos/handles or child node lists still use C# classes.
 :::
 
 ## File Layout
 
-Create a folder under `Designer/data/DesignerItems/Results/Trigger/` named after your Result type, with an `info.json` inside it:
+Place an `info.json` file under the matching folder inside `Designer/data/DesignerItems/`:
 
 ```text
 Designer/data/DesignerItems/
 ├── Enums/
 │   └── TagEnums.json                     # Shared dropdown option lists (optional)
-└── Results/
-    └── Trigger/
-        └── MyCustomResult/
-            └── info.json                 # Result schema, menu entry and tooltips
+├── Results/
+│   └── Trigger/
+│       └── MyCustomResult/
+│           └── info.json                 # Trigger Result schema, menu entry and tooltips
+├── Conditionals/
+│   └── MyCustomConditional/
+│       └── info.json                     # Conditional schema, display label and tooltips
+└── Nodes/
+    └── MyCategory/
+        └── MyCustomNode/
+            └── info.json                 # Non-spatial Node schema, menu entry and tooltips
 ```
 
 When Designer starts, it loads all `*.json` files under `data/DesignerItems/Enums/` first, then loads every `info.json` under `data/DesignerItems/` and validates its fields, option sources and condition references.
 
 ## Top-Level Schema
 
-An `info.json` file for a data-driven Result uses these top-level keys:
+An `info.json` file for a data-driven Result, Conditional or Node uses these top-level keys:
 
-| Property | Required | Default | Details |
-| --- | --- | --- | --- |
-| `Type` | Yes | - | Exact Result `Type` written into contract type builds (for example, `"MechTags"`). Must match what Mission Control's `ResultsBuilder` expects. |
-| `ContextMenu` | No | - | Registers a button in one of Designer's right-click Result menus automatically. Omit if the Result is only loaded from existing JSON or registered elsewhere. |
-| `IncludeStandardHeader` | No | `true` | Automatically prepends `Name` (`StringInput`), `Type` (`ReadOnlyString`) and `Description` (`StringInput`) rows at the top of the Inspector unless overridden in `Fields`. |
-| `Fields` | Yes | - | Ordered array of field definitions that drive both the runtime Inspector controls and contract JSON serialisation. |
-| `Help` | No | `{}` | Map of tooltip keys to help strings shown when the user clicks a row's info (`i`) button in the Inspector. |
+| Property | Applies to | Required | Default | Details |
+| --- | --- | --- | --- | --- |
+| `Type` | All | Yes | - | Exact `Type` written into contract type builds (for example, `"MechTags"`, `"EvaluateTag"`, or `"CombatState"`). Must match what Mission Control expects. |
+| `SubType` | Nodes | Yes (Nodes) | - | Exact `SubType` written into contract type builds (for example, `"DisablePilotDeath"`). |
+| `ContextMenu` | Results, Nodes | No | - | Registers a button in one of Designer's right-click menus automatically. Omit if the item is only loaded from existing JSON or registered elsewhere. |
+| `IncludeStandardHeader` | Results, Nodes | No | `true` | Automatically prepends `Name`, `Type`, (for Nodes: `SubType`), `Description`, and (for Nodes with `HasGuid: true`: `Guid`) at the top of the Inspector unless overridden in `Fields`. Not used for Conditionals (their inline card header displays the conditional type). |
+| `HasGuid` | Nodes | No | `false` | When `true`, creates a `DynamicGuidNode` (inheriting `GuidNode` / `IGUIDObject`) with an editable UUIDv4 `Guid` field that appears in GUID dropdowns (`AllNodes`, etc.), reference checks and duplication. |
+| `DefaultName` | Nodes | No | `<Type>_<SubType>` | Initial `Name` given to newly created dynamic Nodes. |
+| `DisplayLabel` | Conditionals | No | Spaced `Type` | Title shown in the inline Conditional card header inside `TriggerInfo` and `DialogueResponseInfo`. |
+| `LimitedTo` | Conditionals | No | `[]` | Optional list of Trigger message names (`TriggerOn`) this Conditional is allowed on. Leave empty to allow on all triggers and dialogue responses. |
+| `Fields` | All | Yes | - | Ordered array of field definitions that drive both the runtime UI controls and contract JSON serialisation. An empty array `[]` is valid for zero-field Conditionals or marker Nodes. |
+| `Help` | All | No | `{}` | Map of tooltip keys to help strings shown when the user clicks a row's info (`i`) button. |
 
 ## Context Menu Registration
 
@@ -135,13 +147,29 @@ Dropdown and dropdown-list fields can pull their entries from either a **built-i
 | `Chunks` | Chunks in the current contract | Yes |
 | `LanceSpawners` | Lance spawner nodes in the current contract | Yes |
 | `Dialogues` | Dialogue nodes in the current contract | Yes |
+| `DialogueSequences` | Dialogue Sequence nodes in the current contract | Yes |
 | `Objectives` | Objective nodes in the current contract | Yes |
+| `ContractObjectives` | Global Contract Objective entries in the current contract | Yes |
+| `TimerObjectives` | Timer Objective nodes in the current contract | Yes |
+| `OccupyRegionObjectives` | Occupy Region Objective nodes in the current contract | Yes |
+| `DropshipLandingSpots` | Dropship Landing Spot nodes in the current contract | Yes |
 | `Routes` | Route nodes in the current contract | Yes |
 | `AllNodes` | All GUID-bearing nodes in the current contract | Yes |
 | `Triggers` | Trigger message names loaded in Designer | No |
+| `TriggerMessageFields` | Scalar property/field names on the parent Trigger's `TriggerOn` message (Conditionals only) | No |
 | `Teams` | Mission Control `Teams` enum values | No |
 | `TeamsWithAny` | All `Teams` enum values plus `"Any"` | No |
 | `BehaviourTrees` | BattleTech `BehaviorTreeIDEnum` values (excluding unused internal trees) | No |
+| `ChunkStatuses` | Selectable chunk status names | No |
+| `ObjectiveStatuses` | Objective status names | No |
+| `ObjectiveConditionalEvaluationStatuses` | Objective evaluation status names | No |
+| `Scopes` | Mission Control `Scope` enum values | No |
+| `DataTypes` | Mission Control `DataType` enum values | No |
+| `EvaluateOperations` | Mission Control `EvaluateOperation` enum values | No |
+| `ExistsOperations` | Mission Control `ExistsOperation` enum values | No |
+| `Operators` | Numeric/value comparison operators (`Equal`, `NotEqual`, `LessThan`, `GreaterThan`, `LessThanOrEqual`, `GreaterThanOrEqual`) | No |
+| `TimerStatuses` | Timer status names (`Running`, `NotRunning`) | No |
+| `DurationTypes` | BattleTech `DurationType` enum values | No |
 
 GUID-backed sources display entries as `<Name> | <ShortGuid>` in the dropdown while saving the full GUID string to JSON. Designer automatically tracks those GUIDs for reference checks and `ReplaceGUID` operations whenever the field is active (`VisibleWhen` evaluates to `true`).
 
