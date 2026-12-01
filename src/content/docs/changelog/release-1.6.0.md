@@ -42,6 +42,7 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Vanilla prop meshes, materials and textures are read straight from the game's own data at runtime, so they don't need to be exported or bundled into separate asset bundles
   - Props can be scaled, grouped and can load custom `.glb`, `.gltf` and `.obj` 3D models directly at runtime without needing Unity or asset bundles (Unity asset bundles are still supported if you need custom shaders, animations or VFX)
   - Custom 3D props support vanilla BattleTech shaders and materials, embedded PBR or loose custom textures, LODs, model part filtering, `BTLight` sources and procedural building destruction with auto-generated fracture chunks and ruin shells
+  - Props can auto-generate foundations underneath themselves so buildings and structures sit cleanly on slopes without floating corners
 - [Contract Builder: Props - Dropships](https://github.com/CWolfs/MissionControl/issues/645)
   - Supports the vanilla Leopard and Union dropships with a starting state (e.g. offscreen or landed)
 - [Contract Builder: Custom Dropship Landing Spot Node](https://github.com/CWolfs/MissionControl/issues/649), [Dropship Extraction Node](https://github.com/CWolfs/MissionControl/issues/647) and [Animate Dropship Result](https://github.com/CWolfs/MissionControl/issues/648)
@@ -83,6 +84,7 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - [`CameraShake`](https://github.com/CWolfs/MissionControl/issues/639) - shakes the camera and can play an audio effect
   - [`PilotTags`](https://github.com/CWolfs/MissionControl/issues/706) - adds or removes one or more pilot tags by triggering event, region, encounter tags, team or pilot ID, updating both combat and the SimGame roster
   - [`MechTags`](https://github.com/CWolfs/MissionControl/issues/707) - adds or removes one or more Mech tags by triggering event, region, encounter tags, team or `MechDef` ID, persisting on player Mechs in the SimGame mech bay
+  - [`MoveRegionToUnit`](/reference/results/move-region-to-unit-result/) - moves a region onto a matching unit (or the centre of a group of units) during combat, with an optional scatter radius. Good for tracking artillery or shifting zones
   - `SetStat` and `SetTag` - set stats and tags in any scope including the Mission Control `Encounter` scope
   - [`DebugStatLogger`](https://github.com/CWolfs/MissionControl/issues/590) and [`DebugTagLogger`](https://github.com/CWolfs/MissionControl/issues/592) - print all, or specific, stats and tags to the logs
 - Contract Builder: New Conditionals
@@ -103,8 +105,8 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Extended Boundaries could sometimes be a little buggy with how the boundary grew. The growth logic has been improved
   - v2 is now the default
   - The old behaviour can be turned back on by setting `ExtendedBoundaries/Version` to `1` in the `settings.json`
-- [Save Support: Encounter tags, stats, relationships and `Delay` results now survive mid-combat saves](https://github.com/CWolfs/MissionControl/issues/719)
-  - Mission Control has never really supported mid-combat saves. Encounter scoped tags and stats, active `Delay` results, and the relationship changes from `SetRelationship` and `SetAllTeamsRelationship`, were lost when a mid-combat save was loaded
+- [Save Support: Encounter tags, stats, relationships, moved regions and `Delay` results now survive mid-combat saves](https://github.com/CWolfs/MissionControl/issues/719)
+  - Mission Control has never really supported mid-combat saves. Encounter scoped tags and stats, active `Delay` results, repositioned regions from `MoveRegionToUnit`, and the relationship changes from `SetRelationship` and `SetAllTeamsRelationship`, were lost when a mid-combat save was loaded
   - They're now saved with the game and restored when the contract is loaded
 - [Custom Data: Other mods can now ship their own Mission Control data](https://github.com/CWolfs/MissionControl/issues/567)
   - Mission Control now scans the other mod folders for an `mcData` folder and loads what it finds
@@ -153,6 +155,9 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 - [Contract Builder: `SimpleLanceSpawner` Node supports Employer's Ally](https://github.com/CWolfs/MissionControl/issues/662)
 - [Contract Builder: Props update the terrain mask](https://github.com/CWolfs/MissionControl/issues/660)
   - A mech walking over a custom bridge is no longer treated as standing in the water under it
+- Contract Builder: Mounted turrets now collapse when the building under them is destroyed
+  - Instead of being left floating in mid-air, turrets mounted on a destroyed building are destroyed and hidden cleanly
+- Custom Contract Types: Optimised contract type loading performance
 - Contract Builder: Lance spawner units now spawn at their exact positions
 - Contract Builder: `IsPrimaryObjective` is now hooked up to objectives
 - [Version Check: The check is skipped completely if disabled](https://github.com/CWolfs/MissionControl/pull/716) (thanks to wmtorode)
