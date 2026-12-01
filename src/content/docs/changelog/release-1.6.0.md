@@ -11,7 +11,7 @@ sidebar:
 
 This release is the biggest update to Mission Control so far. It's been over three years since v1.5.2 and almost all of that work has gone into the custom contract type system - getting Mission Control ready for the [Mission Control Designer](/designer/), which is released alongside this version. The Designer itself has been 8 years in the making, and it's taken a huge amount of time and effort to build from scratch and finally get into your hands.
 
-Mission Control v1.6.0 adds custom buildings, structures, destructibles and dropships (including runtime vanilla props and custom `.glb`/`.obj` 3D models with [MC Prop Studio](/designer/prop-studio/overview/)), lots of new objectives, results and conditionals, artillery, dialogue decisions, patrol routes and the ability for other mods to ship their own Mission Control data. For players and modpack authors, it brings Extended Boundaries v2, a better Dynamic Withdraw, faction and lance size overrides for Additional Lances and a good few bug fixes. In particular, this release finally tackles the long-standing Random Spawns and Bigger Drops bugs that have plagued players for years - units spawning half in the ground, stranded on cliffs, dropped in deep water or the second player lance spawning isolated on its own.
+Mission Control v1.6.0 adds custom buildings, structures, destructibles and dropships (including runtime vanilla props and custom `.glb`/`.obj` 3D models with [MC Prop Studio](/designer/prop-studio/overview/)), lots of new objectives, results and conditionals, artillery, dialogue decisions, patrol routes and the ability for other mods to ship their own Mission Control data. For players and modpack authors, it brings a redeveloped Random Spawns and pathfinding system, Extended Boundaries v2, a better Dynamic Withdraw, faction and lance size overrides for Additional Lances and a good few bug fixes. In particular, this release finally tackles the long-standing Random Spawns and Bigger Drops bugs that have plagued players for years - units spawning half in the ground, on urban building rooftops, stranded on cliffs, stuck in vehicles, dropped in deep water or the second player lance spawning isolated on its own - while making contract spawn placement roughly 88-97% faster.
 
 A big thank you to **DarkKhaos** for all his help with testing, feedback and discussions - it's made a real difference getting this release over the line. And thank you to everyone in the community for your support and patience through the three-year wait for MC v1.6.0 and the eight-year wait for the Designer - it's been a long road, and I hope it's been worth it.
 
@@ -121,6 +121,15 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 
 ## ⚡ Improvements
 
+- [Random Spawns: Redeveloped Random Spawns and pathfinding system](https://github.com/CWolfs/MissionControl/issues/746)
+  - Rebuilt how Mission Control checks where units can spawn and walk, building a single map of reachable ground per contract instead of running vanilla pathfinding over and over - removing long loading stalls and spawn timeouts ([#476](https://github.com/CWolfs/MissionControl/issues/476))
+  - Across all 85 vanilla maps, spawn placement is roughly **88-91% faster (8-11x)** on standard contracts and **92-97% faster (12-32x)** on heavy Bigger Drops, Extended Lances and Additional Lances contracts
+  - Better support for large lances (4, 8 and 12+ units) so big drops fit together cleanly instead of failing or scattering across the map
+  - Vehicles are now checked against vehicle movement limits instead of mech movement limits, so they aren't dropped onto steep terrain they can't drive off
+- [Random Spawns: Keep away from enemy turrets and reinforcement triggers](https://github.com/CWolfs/MissionControl/issues/383)
+  - Player and friendly lances now try to spawn well clear of enemy turrets, enemy spawn areas and ambush/reinforcement trigger zones (partially addressing [#443](https://github.com/CWolfs/MissionControl/issues/443)) - preferring clear ground for both the lance and its individual units, and only getting closer if a map is too tight
+- [Random Spawns: Don't drop on top of other beacons in Target Acquisition](https://github.com/CWolfs/MissionControl/issues/292)
+  - The player lance now tries to avoid Beacons 2 and 3 when spawning around Beacon 1, so you shouldn't drop straight onto the other beacons anymore
 - [Dynamic Withdraw: Improved positioning of the extraction zone](https://github.com/CWolfs/MissionControl/issues/408)
   - Previously, the zone often wasn't in a great position for the player
   - Now, only enemies within range influence the position and it tries not to put the zone behind the enemy lances
@@ -168,6 +177,14 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Stopped spawn pathfinding bailouts from placing units onto unvalidated or deep-water hexes
 - [Random Spawns: Stranded spawns on cliffs and out-of-boundary extra units](https://github.com/CWolfs/MissionControl/issues/291)
   - Fixed vanilla long-range pathfinder cliff-walking checks, Bigger Drops / Extended Lances world-vs-local spawn coordinates and unvalidated fallback bailouts
+- [Random Spawns: Units could spawn on top of urban building rooftops](https://github.com/CWolfs/MissionControl/issues/742)
+  - Stopped intact urban building rooftops from being treated as valid spawn points, while still allowing road bridges and destroyed building ruins
+- [Random Spawns: Vehicles could spawn stuck or marooned on steep terrain](https://github.com/CWolfs/MissionControl/issues/743)
+  - Vehicles now use their own slope and terrain rules instead of mech pathfinding - in testing across all 85 vanilla maps, ~22% of mech-approved spawn spots trapped or stranded vehicles, dropping to 0% with the new vehicle checks
+- [Random Spawns: Fixes for small maps, map edges and base spawn targets](https://github.com/CWolfs/MissionControl/issues/744)
+  - Fixed base spawn targets that sat inside buildings, improved placement on tight maps where the ideal distance doesn't fit, and worked around a vanilla bug with multi-part map boundaries
+- [Random Spawns: Enemy lances spawning too close to the player or on top of other lances](https://github.com/CWolfs/MissionControl/issues/745)
+  - Enemy lances now try to keep at least 250 m away from the player lance (150 m on tight maps) and lances try to space out instead of overlapping each other
 - [Random Spawns: `SpawnObjectsAroundTarget` spawner sometimes threw errors](https://github.com/CWolfs/MissionControl/issues/477) (plus search-widening, missing-target, multi-plot and proximity-check fixes in [#722](https://github.com/CWolfs/MissionControl/issues/722), [#736](https://github.com/CWolfs/MissionControl/issues/736) and [#738](https://github.com/CWolfs/MissionControl/issues/738))
 - [Bigger Drops: Second player lance occasionally spawned isolated](https://github.com/CWolfs/MissionControl/issues/386)
   - Fixed dead search-widening attempts in `SpawnLanceAroundTarget`, tightened lance clustering and preferred near-target fallback for the second player lance
