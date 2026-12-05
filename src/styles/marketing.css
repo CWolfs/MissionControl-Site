@@ -610,6 +610,15 @@ a.feature:hover {
   margin-bottom: 26px;
 }
 
+.showcase-media {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: calc(var(--radius) - 4px);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raised);
+}
+
 /* Docs hub */
 .docs-hub {
   display: grid;
