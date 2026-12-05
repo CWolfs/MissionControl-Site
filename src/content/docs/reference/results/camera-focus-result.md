@@ -2,29 +2,32 @@
 title: "Camera Focus Result"
 sidebar:
   label: "Camera Focus"
-audit: pending
+audit: checked
 ---
-The `CameraFocus` result moves the game camera/view to a specific Encounter Object's position. You can specify various positional information with how close and high you want the camera to view the target position.
+
+The `CameraFocus` result (using vanilla BattleTech's `CameraResult`) moves the tactical camera to focus on a specific encounter object's position at a chosen distance, height and duration.
 
 ## Properties
 
-| Property      | Required | Default            | Details                                                                                                                                               |
-| ------------- | -------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Type          | true     | `TagUnitsInRegion` | -                                                                                                                                                     |
-| EncounterGuid | true     | -                  | Guid of the target                                                                                                                                    |
-| Distance      | false    | `Medium`           | Distance the camera should be away from the target.<br /><br />Available properties: `Close`, `Medium`, `Far`.                                        |
-| Height        | false    | `Default`          | Height the camera should be away from the target.<br /><br />Available properties: `Low`, `Default`, `High`.                                          |
-| FocusTime     | false    | `-1`               | Length of time in `seconds` the camera should look at the target.<br /><br />Values < 0 will use the default in MapLogicConstants.json.               |
-| FocusRadius   | false    | `-1`               | Size of area that should be revealed around the target if fog of war or hidden.<br /><br />Values < 0 will use the default in MapLogicConstants.json. |
-| IsInterrupt   | false    | `true`             | When `true`, gameplay is stopped until the `FocusTime` completes.                                                                                     |
+| Property | Required | Default | Details |
+| --- | --- | --- | --- |
+| `Type` | true | `CameraFocus` | Result type identifier. |
+| `EncounterGuid` | true | `""` | Encounter GUID of the target object to focus on. |
+| `Distance` | false | `Medium` | Camera distance from the target: `Close`, `Medium` or `Far`. |
+| `Height` | false | `Default` | Camera height relative to the target: `Low`, `Default` or `High`. |
+| `FocusTime` | false | `-1` | Length of time in seconds to hold focus on the target. Values below `0` use the default from `MapLogicConstants.json`. |
+| `FocusRadius` | false | `-1` | Reveal radius passed to BattleTech's camera focus call (`< 0` uses the vanilla default). Note: in vanilla BattleTech 1.9.1, the game passes `FocusTime` where `FocusRadius` is expected, so this field has no visible effect. |
+| `IsInterrupt` | false | `true` | When `true`, gameplay pauses until `FocusTime` completes. |
 
 ## Example
 
 ```json
 {
   "Type": "CameraFocus",
-  "EncounterGuid": "f5714221-5fc6-41e5-a369-c8aa2b6d1bcf", // Lance_Enemy_OccupyingForce
-  "Distance": "Close", // Close, Medium, Far
-  "Height": "Default" // Low, Default, High
+  "EncounterGuid": "f5714221-5fc6-41e5-a369-c8aa2b6d1bcf",
+  "Distance": "Close",
+  "Height": "Default",
+  "FocusTime": 2.5,
+  "IsInterrupt": true
 }
 ```

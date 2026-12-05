@@ -2,36 +2,26 @@
 title: "Dialogue Result"
 sidebar:
   label: "Dialogue"
-audit: pending
+audit: checked
 ---
-The `Dialogue` result allows for running a specified Dialogue Node.
+
+The `Dialogue` result (using vanilla BattleTech's `DialogResult`) triggers a `Dialogue` node (or `DialogueSequence` node) in combat.
 
 ## Properties
 
-| Property     | Required | Default    | Details                 |
-| ------------ | -------- | ---------- | ----------------------- |
-| Type         | true     | `Dialogue` | -                       |
-| DialogueGuid | true     | -          | Guid of a Dialogue Node |
+| Property | Required | Default | Details |
+| --- | --- | --- | --- |
+| `Type` | true | `Dialogue` | Result type identifier. |
+| `DialogueGuid` | Conditional | `null` | Encounter GUID of a `Dialogue` node (`Simple` or `Decision`) to play. |
+| `DialogueSequenceGuid` | Conditional | `null` | Optional encounter GUID of a `DialogueSequence` node to play instead (see also [`DialogueSequence`](/reference/results/dialogue-sequence-result/)). |
+| `IsInterrupt` | false | `true` | When `true`, pauses gameplay while the dialogue plays as an interrupt. When `false`, plays asynchronously on the side of the screen. |
 
 ## Example
 
 ```json
 {
-  "Name": "Trigger_Second_Dialogue",
-  "TriggerOn": "OnObjectiveUpdated",
-  "Description": "Show the dialogue at the second base",
-  "Conditionals": [
-    {
-      "Type": "ObjectiveStatusConditional",
-      "Guid": "b8e02f26-f664-4314-a003-67737fef719d",
-      "Status": "Success"
-    }
-  ],
-  "Results": [
-    {
-      "Type": "Dialogue",
-      "DialogueGuid": "4ef16b5e-1486-4399-8835-b81026b22cac" // Guid of the Dialogue Node
-    }
-  ]
+  "Type": "Dialogue",
+  "DialogueGuid": "4ef16b5e-1486-4399-8835-b81026b22cac",
+  "IsInterrupt": true
 }
 ```

@@ -2,31 +2,27 @@
 title: "Dialogue Matches Conditional"
 sidebar:
   label: "Dialogue Matches"
-audit: pending
+audit: checked
 ---
-The `DialogueMatchesConditional` conditional checks the incoming `Trigger` caller `Guid` against the specified conditional `DialogueGuid`. If they match then the condition is satisfied. This is often used together with a `TriggerOn` of `OnDialogueComplete`, which sends the `Guid` of the completed `Dialogue` Encounter Object.
+
+The `DialogueMatches` conditional (using vanilla BattleTech's `DialogueMatchesConditional`) checks whether the incoming dialogue message came from the specified `Dialogue` node GUID. It is commonly paired with `TriggerOn: "OnDialogueComplete"`.
+
+Both `"DialogueMatches"` and the legacy name `"DialogueMatchesConditional"` are accepted.
 
 ## Properties
 
-| Property | Required | Default                      | Details                                                                                                                                                              |
-| -------- | -------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Type     | true     | `ObjectiveStatusConditional` | -                                                                                                                                                                    |
-| Guid     | true     | -                            | A [UUIDv4](https://www.uuidgenerator.net/) of the objective you wish to check against                                                                                |
-| Status   | true     | -                            | The Objective status you want the conditional to pass on a successful check.<br /><br />Statuses are: `InProgress`, `Complete`, `Success`, `Failed`, `NotInProgress` |
+| Property | Required | Default | Details |
+| --- | --- | --- | --- |
+| `Type` | true | `DialogueMatches` | Conditional type identifier. |
+| `DialogueGuid` | true | `""` | Encounter GUID of the `Dialogue` node to match. |
 
 ## Example
 
 ```json
-{
-  "Name": "Trigger_Activate_Post_3a",
-  "TriggerOn": "OnDialogueComplete",
-  "Description": "Activate Post 3a Chunk",
-  "Conditionals": [
-    {
-      "Type": "DialogueMatchesConditional", // Checks the completed Dialogue Guid against the specified DialogueGuid below
-      "DialogueGuid": "4ef16b5e-1486-4399-8835-b81026b22cac"
-    }
-  ]
-  // more Trigger properties
-}
+"Conditionals": [
+  {
+    "Type": "DialogueMatches",
+    "DialogueGuid": "4ef16b5e-1486-4399-8835-b81026b22cac"
+  }
+]
 ```

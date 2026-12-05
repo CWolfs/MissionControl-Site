@@ -2,22 +2,25 @@
 title: "Always True Conditional"
 sidebar:
   label: "Always True"
-audit: pending
+audit: checked
 ---
-The `AlwaysTrueConditional` conditional auto-passes as soon as it's run. It's useful for when you want to activate a `Result` as soon as a specific `Trigger` is detected.
+
+The `AlwaysTrue` conditional (using vanilla BattleTech's `AlwaysTrueConditional`) always evaluates to `true`. Use it when you want a trigger to fire its results unconditionally as soon as its `TriggerOn` message arrives.
+
+Both `"AlwaysTrue"` and the legacy name `"AlwaysTrueConditional"` are accepted.
 
 ## Properties
 
-| Property | Required | Default                 | Details |
-| -------- | -------- | ----------------------- | ------- |
-| Type     | true     | `AlwaysTrueConditional` | -       |
+| Property | Required | Default | Details |
+| --- | --- | --- | --- |
+| `Type` | true | `AlwaysTrue` | Conditional type identifier. |
 
 ## Example
 
 ```json
 "Conditionals": [
-    {
-        "Type": "AlwaysTrueConditional"
-    }
+  {
+    "Type": "AlwaysTrue"
+  }
 ]
 ```
