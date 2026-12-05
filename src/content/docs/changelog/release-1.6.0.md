@@ -157,6 +157,8 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - A mech walking over a custom bridge is no longer treated as standing in the water under it
 - Contract Builder: Mounted turrets now collapse when the building under them is destroyed
   - Instead of being left floating in mid-air, turrets mounted on a destroyed building are destroyed and hidden cleanly
+- Contract Builder: Relationship changes now refresh HUD pips, 3D highlight outlines, blips, Fog of War, visibility and phase track icons immediately
+  - Changing team hostility mid-combat with `SetRelationship` or `SetAllTeamsRelationship` (and restoring it on mid-combat save reload) now updates unit colours, outlines and visibility right away instead of waiting for the next turn
 - Custom Contract Types: Optimised contract type loading performance
 - Contract Builder: Lance spawner units now spawn at their exact positions
 - Contract Builder: `IsPrimaryObjective` is now hooked up to objectives

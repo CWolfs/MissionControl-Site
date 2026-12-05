@@ -53,4 +53,9 @@ export const downloads = {
     asset: /^Designer-.*\.zip$/,
     fallbackVersion: '0.1.0',
   },
+  propStudio: {
+    repo: 'CWolfs/Designer-Prop-Studio',
+    asset: /^Designer-Prop-Studio-.*\.zip$/,
+    fallbackVersion: '0.1.0',
+  },
 }

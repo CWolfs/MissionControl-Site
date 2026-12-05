@@ -645,7 +645,7 @@ a.feature:hover {
 /* Download */
 .downloads {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -654,6 +654,11 @@ a.feature:hover {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.download .actions {
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 .download-version {
@@ -753,7 +758,8 @@ a.feature:hover {
 }
 
 @media (max-width: 980px) {
-  .docs-hub {
+  .docs-hub,
+  .downloads {
     grid-template-columns: 1fr;
   }
 }

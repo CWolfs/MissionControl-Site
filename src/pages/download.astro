@@ -6,15 +6,22 @@ import { latestRelease } from '../lib/releases'
 
 const player = await latestRelease(downloads.player)
 const creator = await latestRelease(downloads.creator)
+const propStudio = await latestRelease(downloads.propStudio)
 ---
 
-<Marketing title="Download" description="Download Mission Control for playing, or Designer for building contract types.">
+<Marketing
+  title="Download"
+  description="Download Mission Control for playing, Designer for building contract types, or MC Prop Studio for preparing custom 3D props."
+>
   <main>
     <section class="section" style="padding-top: 140px">
       <div class="section-head">
         <p class="eyebrow">Download</p>
         <h2>Which one do you need?</h2>
-        <p>Playing contracts? Get Mission Control. Making them? Get the creator download, which includes Designer.</p>
+        <p>
+          Playing contracts? Get Mission Control. Building contract types? Add Designer, plus MC Prop Studio if you want
+          to bring your own 3D props into the game.
+        </p>
       </div>
 
       <div class="downloads">
@@ -45,6 +52,21 @@ const creator = await latestRelease(downloads.creator)
           <div class="actions">
             <LinkButton href={creator.url} variant="designer" icon="download">Download Designer</LinkButton>
             <LinkButton href="/designer/getting-started/">Getting started</LinkButton>
+          </div>
+        </article>
+
+        <article class="card download product-designer" id="prop-studio">
+          <p class="product-for" style="color: var(--designer)">For creators · optional</p>
+          <h3>MC Prop Studio</h3>
+          <p class="download-version">Version {propStudio.version} · Windows x64 desktop app</p>
+          <ol>
+            <li>Extract the zip anywhere on your PC and run <code>Designer-Prop-Studio.exe</code>.</li>
+            <li>Open Settings and set your <code>BattleTech_Data</code> folder and your mod's <code>mcData/props</code> folder.</li>
+            <li>Import <code>.glb</code>, <code>.gltf</code>, <code>.obj</code> or <code>.zip</code> models and save straight to your mod.</li>
+          </ol>
+          <div class="actions">
+            <LinkButton href={propStudio.url} variant="designer" icon="download">Download Prop Studio</LinkButton>
+            <LinkButton href="/designer/prop-studio/overview/">Overview</LinkButton>
           </div>
         </article>
       </div>
