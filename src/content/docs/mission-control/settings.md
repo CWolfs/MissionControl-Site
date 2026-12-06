@@ -166,6 +166,16 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
       "MaxBuffer": 200
     }
   },
+  "ContractTypes": {
+    "ExcludeContractTypes": []
+  },
+  "CustomContractTypes": {
+    "Enable": true,
+    "DeveloperMode": false,
+    "Accessibility": {
+      "AllowCameraShake": true
+    }
+  },
   "Misc": {
     "LanceSelectionDivergenceOverride": {
       "Enable": true,
@@ -197,6 +207,8 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
 | DynamicWithdraw                           | [Object](/mission-control/features/dynamic-withdraw/)    | N/A     | Settings for having a real withdraw. A extraction point appears and you must get there                                       |
 | AI                                        | [Object](#ai)                    | N/A     | Settings for AI                                                                                                              |
 | Spawners                                  | [Object](#spawners)              | N/A     | Settings for the spawn system                                                                                                |
+| ContractTypes                             | [Object](#contract-types)        | N/A     | Settings for filtering which procedural contract types can generate in the game                                              |
+| CustomContractTypes                       | [Object](#custom-contract-types) | N/A     | Settings for custom contract types (enable toggle, developer warnings and accessibility)                                     |
 
 ### Random Spawns
 
@@ -297,6 +309,20 @@ See [Dynamic Withdraw Docs](/mission-control/features/dynamic-withdraw/)
 | --------- | ------- | ------- | -------------------------------------------------------------------------------- |
 | MinBuffer | `100`   | N/A     | The distance that a lance _must_ spawn beyond / away from the encounter boundary |
 | MaxBuffer | `200`   | N/A     | The distance that a lance _must_ spawn within / close to the encounter boundary  |
+
+### Contract Types
+
+| Path                 | Default | Example                                     | Details |
+| -------------------- | ------- | ------------------------------------------- | ------- |
+| ExcludeContractTypes | `[]`    | `["SoloDuel", "Blackout", "CaptureEscort"]` | Excludes the listed contract types (vanilla or custom, including custom contract types added by other mods) from generating procedurally on local system contract boards and new travel breadcrumbs. Uses internal contract type names (case-insensitive). Existing saves, saved travel breadcrumbs, mid-combat saves, Flashpoints and story missions are unaffected. Overriding this in `settings.modpack.json` or `settings.user.json` replaces the list (use `[]` in `settings.user.json` to clear modpack exclusions) |
+
+### Custom Contract Types
+
+| Path                           | Default | Example | Details |
+| ------------------------------ | ------- | ------- | ------- |
+| Enable                         | `true`  | N/A     | Enables or disables all procedural custom contract types (both Mission Control's and those added by other mods) in one switch. Existing saves, Flashpoints and story missions using custom contract types still work |
+| DeveloperMode                  | `false` | N/A     | Shows in-game warning popups for contract type build developer warnings |
+| Accessibility.AllowCameraShake | `true`  | N/A     | Controls whether custom contract type camera shake triggers are allowed to shake the camera |
 
 ### Misc
 

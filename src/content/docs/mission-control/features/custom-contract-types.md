@@ -6,6 +6,25 @@ Mission Control adds and builds custom contract types into the game. It does thi
 
 Custom contract types can even be used to create new story contracts, or make much more unique flashpoint missions. It's still a heavy work in progress but more features will be added to it to support great contract creation.
 
+## Disabling or Excluding Contract Types
+
+Players and modpacks can turn off procedural custom contract types as a whole, or pick and choose individual contract types (vanilla or custom, including custom contract types added by other mods) to exclude in `settings.json`, `settings.modpack.json`, or `settings.user.json`:
+
+```json
+{
+  "ContractTypes": {
+    "ExcludeContractTypes": ["SoloDuel", "DuoDuel"]
+  },
+  "CustomContractTypes": {
+    "Enable": true
+  }
+}
+```
+
+- Set `CustomContractTypes.Enable` to `false` to prevent any procedural custom contract type from appearing.
+- Add internal contract type names to `ContractTypes.ExcludeContractTypes` (case-insensitive) to exclude specific types from local contract boards and new travel breadcrumbs.
+- Existing contracts already on a system's board, saved travel breadcrumbs, mid-combat saves, Flashpoints and story missions are unaffected so existing campaigns remain safe.
+
 ## Contract Type Build File
 
 The contract type build files exist in the `MissionControl/contractTypeBuilds/` folder. Each file defines how the custom contract type should be built.
