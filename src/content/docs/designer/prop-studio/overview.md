@@ -39,7 +39,7 @@ The studio is laid out around a central 3D viewport and a six-step inspector wor
 | --- | --- |
 | **App Bar** (top) | Switch target mod, see the open prop path and unsaved indicator, **Undo / Redo** (`Ctrl+Z` / `Ctrl+Y`), **Validate mod**, **Close prop** (`Ctrl+W`), **Save as…**, **Save to mod** (`Ctrl+S`) and **Settings**. |
 | **Prop Library** (left) | Browse every Building, Structure and Destructible in your mod grouped by category. Search with `Ctrl+F`, filter to props with validation issues, right-click to **Duplicate** or **Delete** (moves files safely to the Recycle Bin), or drag and drop a model file onto the window to import it. |
-| **3D Viewport** (centre) | Real-time preview with BattleTech 24 m hex rings, selectable vanilla biome ground textures, real BattleTech mech and building scale references (Hologram or Real), lighting presets (`Daylight`, `Studio`, `Desert`, `Martian`, `Night`), Unity-style **Move / Rotate / Scale** gizmos (`W` / `E` / `R`), **LOD view bar**, and a live bottom-left size, triangle and VRAM budget readout. |
+| **3D Viewport** (centre) | Real-time preview with BattleTech 24m hex rings, selectable vanilla biome ground textures, real BattleTech mech and building scale references (Hologram or Real), lighting presets (`Daylight`, `Studio`, `Desert`, `Martian`, `Night`), Unity-style **Move / Rotate / Scale** gizmos (`W` / `E` / `R`), **LOD view bar**, and a live bottom-left size, triangle and VRAM budget readout. |
 | **6-Step Inspector** (right) | Guided tabs in authoring order: **Identity → Fit → Materials → Destruction → Lights → Details**, with `Back` / `Next` buttons at the bottom. |
 
 ### Viewport Controls & Shortcuts

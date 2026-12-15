@@ -333,3 +333,15 @@ site-search button[data-open-modal] {
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
 }
+
+/* Changelog posts: allow a wider reading column on desktop viewports. */
+:root:has(.header[data-section='changelog']) {
+  --sl-content-width: 56rem;
+}
+
+/* Extra breathing room between article prose and the right-hand TOC divider on wide screens. */
+@media (min-width: 72rem) {
+  [data-has-sidebar][data-has-toc] .main-pane .content-panel {
+    padding-inline-end: clamp(2.75rem, 3.5vw, 4.5rem);
+  }
+}

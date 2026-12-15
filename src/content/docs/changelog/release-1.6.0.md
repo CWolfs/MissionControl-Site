@@ -9,9 +9,9 @@ sidebar:
 
 <p class="post-date">2026-11-29</p>
 
-This release is the biggest update to Mission Control so far. It's been over three years since v1.5.2 and almost all of that work has gone into the custom contract type system - getting Mission Control ready for the [Mission Control Designer](/designer/), which is released alongside this version. The Designer itself has been 8 years in the making, and it's taken a huge amount of time and effort to build from scratch and finally get into your hands.
+This release is the biggest update to Mission Control so far. It's been over three years since v1.5.2, with the bulk of that work going into the custom contract type system - getting Mission Control ready for the [Mission Control Designer](/designer/), which is released alongside this version - alongside a major bug-fixing and stabilisation pass across Mission Control itself. The Designer itself has been 8 years in the making, and it's taken a huge amount of time and effort to build from scratch and finally get into your hands.
 
-Mission Control v1.6.0 adds custom buildings, structures, destructibles and dropships (including runtime vanilla props and custom `.glb`/`.obj` 3D models with [MC Prop Studio](/designer/prop-studio/overview/)), three new bundled procedural contract types (`Artillery Assault`, `Guerilla Warfare` and `Hold the Line`), consecutive-drop lance carryover, a custom behaviour tree registry with `BreakthroughAITree`, lots of new objectives, results and conditionals, artillery, dialogue decisions, patrol routes and the ability for other mods to ship their own Mission Control data. For players and modpack authors, it brings a redeveloped Random Spawns and pathfinding system, Extended Boundaries v2, a better Dynamic Withdraw, per-contract-type exclusions, faction and lance size overrides for Additional Lances and a good few bug fixes. In particular, this release finally tackles the long-standing Random Spawns and Bigger Drops bugs that have plagued players for years - units spawning half in the ground, on urban building rooftops, stranded on cliffs, stuck in vehicles, dropped in deep water or the second player lance spawning isolated on its own - while making contract spawn placement roughly 88-97% faster.
+Mission Control v1.6.0 adds custom buildings, structures, destructibles and dropships (including runtime vanilla props and custom `.glb`/`.obj` 3D models with [MC Prop Studio](/designer/prop-studio/overview/)), three new bundled procedural contract types (`Artillery Assault`, `Guerilla Warfare` and `Hold the Line`), consecutive-drop lance carryover, a custom behaviour tree registry with `BreakthroughAITree`, lots of new objectives, results and conditionals, artillery, dialogue decisions, patrol routes and the ability for other mods to ship their own Mission Control data. For players and modpack authors, it brings a redeveloped Random Spawns and pathfinding system, Extended Boundaries v2, a better Dynamic Withdraw, per-contract-type exclusions, faction and lance size overrides for Additional Lances and extensive bug fixes and stabilisation. In particular, this release finally tackles the long-standing Random Spawns and Bigger Drops bugs that have plagued players for years - units spawning half in the ground, on urban building rooftops, stranded on cliffs, stuck in vehicles, dropped in deep water or the second player lance spawning isolated on its own - while making contract spawn placement roughly 88-97% faster.
 
 A big thank you to **DarkKhaos** for all his help with testing, feedback and discussions - it's made a real difference getting this release over the line. And thank you to everyone in the community for your support and patience through the three-year wait for MC v1.6.0 and the eight-year wait for the Designer - it's been a long road, and I hope it's been worth it.
 
@@ -32,12 +32,12 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Ships alongside v1.6.0 as a separate mod - see the [Designer documentation](/designer/) to get started
 - [Full support for MC Prop Studio - the standalone desktop app for authoring custom BattleTech props](/designer/prop-studio/overview/)
   - Import custom `.glb`, `.gltf`, `.obj` or `.zip` 3D models (or customise existing vanilla props) without needing Unity 2018.4, DinoFracture or hand-written JSON
-  - Scale props against real BattleTech mechs and 24 m hexes, auto-generate LODs, assign vanilla BattleTech materials or loose custom textures, place `BTLight` sources, decals and attached flimsies, and preview procedural building destruction live
+  - Scale props against real BattleTech mechs and 24m hexes, auto-generate LODs, assign vanilla BattleTech materials or loose custom textures, place `BTLight` sources, decals and attached flimsies, and preview procedural building destruction live
   - Saves straight to a mod's `mcData/props` folder with preview thumbnails for Designer - see the [MC Prop Studio documentation](/designer/prop-studio/overview/) to get started
 - [Three new bundled procedural custom contract types](/mission-control/content/procedural-contract-types/)
   - **Artillery Assault** (6 maps) - push through powered turret defences and active artillery fire zones to knock out enemy batteries
   - **Guerilla Warfare** (7 maps) - tonnage-capped hit-and-run raids across multiple sites with decoys, traps and a roaming hunter lance
-  - **Hold the Line** (8 maps) - defend choke points against advancing enemy columns using `BreakthroughAITree` and artillery support
+  - **Hold the Line** (8 maps) - defend choke points against advancing enemy columns pushing for a breakthrough under artillery support
 - [Contract Builder: `CarryOverLanceState`, `QueueNextContract` and Scoped `ContractOverride` Data](https://github.com/CWolfs/MissionControl/issues/749)
   - [`CarryOverLanceState`](/reference/nodes/combat-state/#carryoverlancestate) node carries surviving player 'Mech armour, structure, blown-off limbs (including collapsed meshes, attachments, jumpjets and limp animations), component damage, ammo, heat and pilot injuries into a follow-up contract
   - [`QueueNextContract`](/reference/results/queue-next-contract-result/) trigger result queues a follow-up contract override immediately on contract resolution, skipping the Argo view and between-stage repair/training popups (with BiggerDrops / CustomUnits >4-unit support)
@@ -209,7 +209,7 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 - [Random Spawns: Fixes for small maps, map edges and base spawn targets](https://github.com/CWolfs/MissionControl/issues/744)
   - Fixed base spawn targets that sat inside buildings, improved placement on tight maps where the ideal distance doesn't fit, and worked around a vanilla bug with multi-part map boundaries
 - [Random Spawns: Enemy lances spawning too close to the player or on top of other lances](https://github.com/CWolfs/MissionControl/issues/745)
-  - Enemy lances now try to keep at least 250 m away from the player lance (150 m on tight maps) and lances try to space out instead of overlapping each other
+  - Enemy lances now try to keep at least 250m away from the player lance (150m on tight maps) and lances try to space out instead of overlapping each other
 - [Random Spawns: `SpawnObjectsAroundTarget` spawner sometimes threw errors](https://github.com/CWolfs/MissionControl/issues/477) (plus search-widening, missing-target, multi-plot and proximity-check fixes in [#722](https://github.com/CWolfs/MissionControl/issues/722), [#736](https://github.com/CWolfs/MissionControl/issues/736) and [#738](https://github.com/CWolfs/MissionControl/issues/738))
 - [Bigger Drops: Second player lance occasionally spawned isolated](https://github.com/CWolfs/MissionControl/issues/386)
   - Fixed dead search-widening attempts in `SpawnLanceAroundTarget`, tightened lance clustering and preferred near-target fallback for the second player lance
@@ -260,32 +260,37 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 
 ## 🆙 Upgrade Instructions
 
-This is a big update so replacing the whole folder is the safest approach.
+This is a big update so replacing the whole folder is the safest approach. Make sure you are running **ModTek v3.0 or later** (v4.x recommended).
 
-- If you're using MC without a modpack and none of your own changes, just delete the MC folder and move the new one into your mods folder
+- If you're using MC without a modpack and none of your own changes, just delete the MC folder and move the new one into your `Mods` folder
 - If you're using MC as part of a modpack, let the modpack authors update MC for you (using the below guide)
 - If you're using MC without a modpack but you've made some of your own changes to the configs, or you're a modpack author:
-  - Copy into your Mods/MissionControl folder
-    - MissionControl.dll
-    - BTAssetReader.Core.dll
-    - BTAssetReader.Unity.dll
-    - mod.json
+  - Copy into your `Mods/MissionControl` folder:
+    - `MissionControl.dll`
+    - `BTAssetReader.Core.dll`
+    - `BTAssetReader.Unity.dll`
+    - `mod.json`
 
 ### Copy the new `props` folder
 
-- Copy the `props` folder to your Mods/MissionControl folder
+- Copy the `props` folder to your `Mods/MissionControl` folder
 
 ### Copy the new asset bundle
 
 - Copy `bundles/common-assets-bundle` to the `bundles` folder
 
-### Copy the bundled custom contract types
+### Copy the bundled custom contract types and enum addendum
 
+- Copy and overwrite `overrides/enums/ContractType.json` (required to register `HoldTheLine`, `GuerillaWarfare` and `ArtilleryAssault` - if you edited this file, merge the new entries `10003`, `10004` and `10006`)
 - Copy and overwrite `contractTypeBuilds/Blackout` (re-saved with Designer - if you edited the old Blackout build files, remake your changes in the new files)
-- Copy the three new custom contract types (`ArtilleryAssault`, `GuerillaWarfare`, `HoldTheLine`) from `contractTypeBuilds/` and `overrides/` into your `Mods/MissionControl` folder
+- Copy the three new custom contract types into your `Mods/MissionControl` folder:
+  - `contractTypeBuilds/ArtilleryAssault`, `contractTypeBuilds/GuerillaWarfare` and `contractTypeBuilds/HoldTheLine`
+  - `overrides/contracts/artilleryassault`, `overrides/contracts/guerillawarfare` and `overrides/contracts/holdtheline`
+  - `overrides/encounterLayers/artilleryassault`, `overrides/encounterLayers/guerillawarfare` and `overrides/encounterLayers/holdtheline`
 
-### Copy and overwrite the Solo Duel Life Lesson contract
+### Update dialogue and Solo Duel Life Lesson
 
+- Copy and overwrite `dialogue/AllyDrop.json` (adds ally drop lines for `HoldTheLine`, `GuerillaWarfare` and `ArtilleryAssault` - merge if you customised it)
 - Copy and overwrite `overrides/contracts/soloduel/SoloDuel_LifeLesson.json`
 
 ### Update the settings.json

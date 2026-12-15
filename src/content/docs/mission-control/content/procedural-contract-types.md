@@ -26,4 +26,4 @@ A tonnage-capped hit-and-run raid against multiple enemy sites with limited inte
 
 ## Hold the Line
 
-An enemy force is pushing columns towards a breakthrough zone with artillery support and follow-up waves. Hold the choke points with turrets and your lance, stop the advancing columns (powered by `BreakthroughAITree`), and survive until extraction or the main force arrives (8 maps).
+An enemy force is pushing columns towards a breakthrough zone with artillery support and follow-up waves. Hold the choke points with turrets and your lance, stop the advancing columns, and survive until extraction or the main force arrives (8 maps).
