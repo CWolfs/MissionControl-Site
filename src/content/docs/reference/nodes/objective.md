@@ -26,6 +26,7 @@ This node creates an objective that allows you to create a defend objective for 
 | DurationToDefend      | false    | `0`, which means forever | Controls how long to defend the objective for. Duration type is specified by `DurationType`                                                                                                                                                                                                                                                                                             |
 | DurationType          | false    | `Rounds`                 | Specifies the type of duration to use if a `DurationToDefend` is set. <br /><br />Usable: `Rounds`, `Phases`, `Instant`, `AfterMoveComplete`                                                                                                                                                                                                                                            |
 | ProgressFormat        | false    | -                        | The progress format has access to certain variables of the objective and can be set out in a title. <br /><br /> Usable: `[numberOfUnitsToDefend]`, `[numberOfUnitsToDefendRemaining]`, `[durationRemaining]`, `[durationToOccupy]`, `[percentageComplete]`, `[pluralDurationType]`<br /><br />Example: `[numberOfUnitsToDefend] Must Survive, [numberOfUnitsToDefendRemaining] Remain` |
+| RegionGuid            | false    | `""`                     | Optional `Region` GUID used as a camera focus and beacon fallback when clicking the objective in the HUD |
 | Description           | true     | -                        | Development description helpful for debugging but not displayed to the player                                                                                                                                                                                                                                                                                                           |
 
 #### Example
@@ -81,7 +82,7 @@ This node creates an objective that allows you to specify a lance that should be
 
 ## OccupyRegion
 
-This node swaps the contract override's employer and target team.
+This node creates an objective requiring tagged units to enter and optionally hold a region for a specified duration.
 
 | Property                  | Required | Default               | Details                                                                                                                                                                                                                                                                                                                                                          |
 | ------------------------- | -------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -136,16 +137,17 @@ This node creates an objective that allows you to create a destroy objective for
 | ---------------------- | -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Name                   | true     | -              | Name of the Node that will be used for the Unity game object                                                                                                                                                                                                                                                                               |
 | Type                   | true     | `Objective`    | Type of node                                                                                                                                                                                                                                                                                                                               |
-| SubType                | true     | `DefendXUnits` | Subtype of node                                                                                                                                                                                                                                                                                                                            |
+| SubType                | true     | `DestroyXUnits` | Subtype of node                                                                                                                                                                                                                                                                                                                            |
 | Guid                   | true     | -              | A [UUIDv4](https://www.uuidgenerator.net/) that you then use in the contract json                                                                                                                                                                                                                                                          |
 | ContractObjectiveGuid  | true     | -              | The UUIDv4 that you've specified for the contract objective (this is currently set in the contract json but in future versions of the contract type builder you'll be able to specify it in the contract build file)                                                                                                                       |
 | Title                  | true     | -              | The default title for the objective. This is always overriden by the contract json for contract specific titles                                                                                                                                                                                                                            |
 | Priority               | true     | -              | Specifies the priority, which is the order in the objective list it appears (higher or lower)                                                                                                                                                                                                                                              |
 | DisplayToUser          | false    | `true`         | Controls if this objective should be displayed to the player or not. Useful for hidden objectives                                                                                                                                                                                                                                          |
 | IsPrimaryObjective     | true     | -              | Controls if the objective should be a primary or secondary objective                                                                                                                                                                                                                                                                       |
-| RequiredTagsOnUnit     | true     | -              | Specifies the tags of any building or unit that should be defended                                                                                                                                                                                                                                                                         |
+| RequiredTagsOnUnit     | true     | -              | Specifies the tags of any building or unit that should be destroyed                                                                                                                                                                                                                                                                        |
 | NumberOfUnitsToDestroy | false    | `1`            | Specifies the number of units that should be destroyed. Be aware, if you specify too many units and you don't have enough tagged units to satisfy the objective - it will autofail                                                                                                                                                         |
 | ProgressFormat         | false    | -              | The progress format has access to certain variables of the objective and can be set out in a title.<br /><br /> Usable: `[killedUnitsSoFar]`, `[numberOfUnitsToKill]`, `[percentageComplete]`, `[unitsStillNeededToMeetThreshold]`<br /><br />Example: `Destroy [numberOfUnitsToKill] Buildings, [unitsStillNeededToMeetThreshold] Remain` |
+| RegionGuid             | false    | `""`           | Optional `Region` GUID used as a camera focus and beacon fallback when clicking the objective in the HUD |
 | Description            | true     | -              | Development description helpful for debugging but not displayed to the player                                                                                                                                                                                                                                                              |
 
 #### Example
@@ -191,18 +193,36 @@ This node creates an objective that allows you to create a destroy objective for
 
 ```json
 {
-  "Name": "Objective_DestroyBuildings",
+  "Name": "Objective_DestroyDestructibles",
   "Type": "Objective",
-  "SubType": "DestroyXUnits",
+  "SubType": "DestroyXDestructibles",
   "Guid": "67b973aa-d770-4be7-bfee-36b516bc4699", // Must match the objective guid in the contract .json
   "ContractObjectiveGuid": "73275787-720a-4c33-9f20-953b1bbf48bd", // Must match the contract guid in the contract .json
-  "Title": "Destroy buildings",
+  "Title": "Destroy local infrastructure",
   "Priority": 1,
   "IsPrimaryObjective": true,
   "RegionGuid": "51a973aa-h771-2be7-bfee-56b556bc2693",
   "CountType": "Percentage",
   "ValueOfDestructiblesToDestroy": 50,
-  "ProgressFormat": "Destroy [numberOfUnitsToKill] Buildings, [unitsStillNeededToMeetThreshold] Remain",
-  "Description": "The objective for the player to destroy the buildings"
+  "ProgressFormat": "Destroy [percentageComplete] of the Local Infrastructure",
+  "Description": "The objective for the player to destroy local destructibles"
 }
 ```
+
+## Generic
+
+This node creates an empty (`EmptyObjectiveObjective`) objective whose completion or failure is driven entirely by triggers and results (such as `CompleteObjective` or `SetStatus`).
+
+| Property | Required | Default | Details |
+| --- | --- | --- | --- |
+| `Name` | true | - | Name of the node used for the Unity game object |
+| `Type` | true | `Objective` | Type of node |
+| `SubType` | true | `Generic` | Subtype of node |
+| `Guid` | true | - | A [UUIDv4](https://www.uuidgenerator.net/) matching the objective GUID in the contract JSON |
+| `ContractObjectiveGuid` | true | - | The contract objective UUIDv4 |
+| `Title` | true | - | Default display title for the objective |
+| `Priority` | true | - | Order in the HUD objective list |
+| `DisplayToUser` | false | `true` | Controls whether the objective is visible to the player |
+| `IsPrimaryObjective` | true | - | Controls whether the objective is a primary or secondary objective |
+| `RegionGuid` | false | `""` | Optional `Region` GUID to link for camera focus and region highlighting when the player clicks the objective in the HUD |
+| `Description` | false | `Title` | Development description helpful for debugging, not displayed to the player |

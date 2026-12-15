@@ -83,3 +83,56 @@ If `WatchedObjectiveGuids` is empty or any configured watched GUID cannot be res
   ]
 }
 ```
+
+## CarryOverLanceState
+
+This node carries over the player lance's ending combat state from the previous SimGame contract into the current encounter - including front/rear armour, internal structure, blown-off limbs (collapsed visuals, attachments, headlights, jumpjets, leg-limp animations and stability penalties), component damage, box and internal ammunition, heat and non-lethal pilot injuries.
+
+Pair this node on a follow-up contract with the [`QueueNextContract`](/reference/results/queue-next-contract-result/) result on the preceding contract for seamless multi-stage missions. Mission Control also supports a scoped `"MissionControl"` object directly inside a vanilla `ContractOverride` JSON (without subclassing `ContractOverride`, keeping BTA/RT/BEX compatibility intact):
+
+```json
+"MissionControl": {
+  "Tags": [],
+  "ImmediateConsecutiveDrop": true,
+  "CarryOverLanceState": true
+}
+```
+
+| Property | Required | Default | Details |
+| --- | --- | --- | --- |
+| `Name` | true | - | Name of the node used for the Unity game object and logs. |
+| `Type` | true | `CombatState` | Type of node. |
+| `SubType` | true | `CarryOverLanceState` | Subtype of node. |
+| `Guid` | false | Generated UUIDv4 | Unique identifier for this node. |
+| `KeepArmour` | false | `true` | Spawns each returning player 'Mech with its exact remaining front and rear armour from the previous contract (`0` on destroyed locations). |
+| `KeepStructureAndLimbs` | false | `true` | Keeps remaining internal structure and blown-off limbs (including collapsed meshes, hidden hardpoints, leg-limp animations and stability penalties). When `false`, internal structure is restored to full. |
+| `KeepComponentDamage` | false | `true` | Retains each component's combat damage level (`Penalized`, `NonFunctional`, `Destroyed`). Components in destroyed locations are always disabled. |
+| `KeepAmmo` | false | `true` | Retains remaining rounds in ammunition boxes and internally fed weapons. |
+| `KeepHeat` | false | `false` | Starts 'Mechs with their ending heat level from the previous contract (clamped below overheat shutdown). |
+| `KeepPilotInjuries` | false | `true` | Retains non-lethal combat injuries on returning MechWarriors (matched by pilot ID so swapping pilots never transfers wounds). |
+| `OnlyIfSameDay` | false | `true` | Only applies the stored snapshot if the follow-up contract launches on the same SimGame day as the previous contract. Set to `false` to carry over state even if days passed in between. |
+
+```json
+{
+  "Name": "Chunk_CarryOverLanceState",
+  "Type": "Chunk",
+  "SubType": "Container",
+  "ControlledByContract": false,
+  "Guid": "b1f4c70e-8d1a-4b4e-9c52-2a4e8d71f3b2",
+  "Children": [
+    {
+      "Name": "CombatState_CarryOverLanceState",
+      "Type": "CombatState",
+      "SubType": "CarryOverLanceState",
+      "Guid": "7c2a91e4-5f3b-4c8d-a10e-6d4b3a8e9c11",
+      "KeepArmour": true,
+      "KeepStructureAndLimbs": true,
+      "KeepComponentDamage": true,
+      "KeepAmmo": true,
+      "KeepHeat": false,
+      "KeepPilotInjuries": true,
+      "OnlyIfSameDay": true
+    }
+  ]
+}
+```

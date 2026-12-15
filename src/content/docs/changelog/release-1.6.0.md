@@ -11,7 +11,7 @@ sidebar:
 
 This release is the biggest update to Mission Control so far. It's been over three years since v1.5.2 and almost all of that work has gone into the custom contract type system - getting Mission Control ready for the [Mission Control Designer](/designer/), which is released alongside this version. The Designer itself has been 8 years in the making, and it's taken a huge amount of time and effort to build from scratch and finally get into your hands.
 
-Mission Control v1.6.0 adds custom buildings, structures, destructibles and dropships (including runtime vanilla props and custom `.glb`/`.obj` 3D models with [MC Prop Studio](/designer/prop-studio/overview/)), lots of new objectives, results and conditionals, artillery, dialogue decisions, patrol routes and the ability for other mods to ship their own Mission Control data. For players and modpack authors, it brings a redeveloped Random Spawns and pathfinding system, Extended Boundaries v2, a better Dynamic Withdraw, faction and lance size overrides for Additional Lances and a good few bug fixes. In particular, this release finally tackles the long-standing Random Spawns and Bigger Drops bugs that have plagued players for years - units spawning half in the ground, on urban building rooftops, stranded on cliffs, stuck in vehicles, dropped in deep water or the second player lance spawning isolated on its own - while making contract spawn placement roughly 88-97% faster.
+Mission Control v1.6.0 adds custom buildings, structures, destructibles and dropships (including runtime vanilla props and custom `.glb`/`.obj` 3D models with [MC Prop Studio](/designer/prop-studio/overview/)), three new bundled procedural contract types (`Artillery Assault`, `Guerilla Warfare` and `Hold the Line`), consecutive-drop lance carryover, a custom behaviour tree registry with `BreakthroughAITree`, lots of new objectives, results and conditionals, artillery, dialogue decisions, patrol routes and the ability for other mods to ship their own Mission Control data. For players and modpack authors, it brings a redeveloped Random Spawns and pathfinding system, Extended Boundaries v2, a better Dynamic Withdraw, per-contract-type exclusions, faction and lance size overrides for Additional Lances and a good few bug fixes. In particular, this release finally tackles the long-standing Random Spawns and Bigger Drops bugs that have plagued players for years - units spawning half in the ground, on urban building rooftops, stranded on cliffs, stuck in vehicles, dropped in deep water or the second player lance spawning isolated on its own - while making contract spawn placement roughly 88-97% faster.
 
 A big thank you to **DarkKhaos** for all his help with testing, feedback and discussions - it's made a real difference getting this release over the line. And thank you to everyone in the community for your support and patience through the three-year wait for MC v1.6.0 and the eight-year wait for the Designer - it's been a long road, and I hope it's been worth it.
 
@@ -34,6 +34,17 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Import custom `.glb`, `.gltf`, `.obj` or `.zip` 3D models (or customise existing vanilla props) without needing Unity 2018.4, DinoFracture or hand-written JSON
   - Scale props against real BattleTech mechs and 24 m hexes, auto-generate LODs, assign vanilla BattleTech materials or loose custom textures, place `BTLight` sources, decals and attached flimsies, and preview procedural building destruction live
   - Saves straight to a mod's `mcData/props` folder with preview thumbnails for Designer - see the [MC Prop Studio documentation](/designer/prop-studio/overview/) to get started
+- [Three new bundled procedural custom contract types](/mission-control/content/procedural-contract-types/)
+  - **Artillery Assault** (6 maps) - push through powered turret defences and active artillery fire zones to knock out enemy batteries
+  - **Guerilla Warfare** (7 maps) - tonnage-capped hit-and-run raids across multiple sites with decoys, traps and a roaming hunter lance
+  - **Hold the Line** (8 maps) - defend choke points against advancing enemy columns using `BreakthroughAITree` and artillery support
+- [Contract Builder: `CarryOverLanceState`, `QueueNextContract` and Scoped `ContractOverride` Data](https://github.com/CWolfs/MissionControl/issues/749)
+  - [`CarryOverLanceState`](/reference/nodes/combat-state/#carryoverlancestate) node carries surviving player 'Mech armour, structure, blown-off limbs (including collapsed meshes, attachments, jumpjets and limp animations), component damage, ammo, heat and pilot injuries into a follow-up contract
+  - [`QueueNextContract`](/reference/results/queue-next-contract-result/) trigger result queues a follow-up contract override immediately on contract resolution, skipping the Argo view and between-stage repair/training popups (with BiggerDrops / CustomUnits >4-unit support)
+  - Generic scoped `"MissionControl": { ... }` JSON data store on `ContractOverride` without subclassing (BTA/RT/BEX safe)
+- [AI: Custom Behaviour Tree Registry and `BreakthroughAITree`](https://github.com/CWolfs/MissionControl/issues/754)
+  - Registers custom AI behaviour trees by name and ID for use with `SetAIBehaviourTree` and `SetBehaviourTree`
+  - Ships with [`BreakthroughAITree`](/mission-control/features/ai-behaviours/#breakthrough-ai-breakthroughaitree) (ID `1000`), built on top of `CoreAI_BT` so units march along a route with opportunistic ranged fire before releasing to `free_engage` once they complete it
 - [Contract Builder: Custom Buildings, Structures and Destructibles](https://github.com/CWolfs/MissionControl/issues/578)
   - Custom buildings - buildings that can be destroyed, used as objectives, used for pathfinding and have health and a name
   - Custom structures - indestructible things that affect pathfinding (e.g. a foundation to walk on or a wall to block your mechs)
@@ -84,12 +95,13 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - [`CameraShake`](https://github.com/CWolfs/MissionControl/issues/639) - shakes the camera and can play an audio effect
   - [`PilotTags`](https://github.com/CWolfs/MissionControl/issues/706) - adds or removes one or more pilot tags by triggering event, region, encounter tags, team or pilot ID, updating both combat and the SimGame roster
   - [`MechTags`](https://github.com/CWolfs/MissionControl/issues/707) - adds or removes one or more Mech tags by triggering event, region, encounter tags, team or `MechDef` ID, persisting on player Mechs in the SimGame mech bay
-  - [`MoveRegionToUnit`](/reference/results/move-region-to-unit-result/) - moves a region onto a matching unit (or the centre of a group of units) during combat, with an optional scatter radius. Good for tracking artillery or shifting zones
-  - `SetStat` and `SetTag` - set stats and tags in any scope including the Mission Control `Encounter` scope
+  - [`MoveRegionToUnit`](https://github.com/CWolfs/MissionControl/issues/752) - moves a region onto a matching unit (or the centre of a group of units) during combat, with an optional scatter radius. Good for tracking artillery or shifting zones
+  - [`SetStat`](https://github.com/CWolfs/MissionControl/issues/750) and [`SetTag`](https://github.com/CWolfs/MissionControl/issues/751) - set stats and tags in any scope including the Mission Control `Encounter` scope
   - [`DebugStatLogger`](https://github.com/CWolfs/MissionControl/issues/590) and [`DebugTagLogger`](https://github.com/CWolfs/MissionControl/issues/592) - print all, or specific, stats and tags to the logs
 - Contract Builder: New Conditionals
   - [`Region`](https://github.com/CWolfs/MissionControl/issues/581) - a region was entered or exited by any unit, or by tagged units
   - [`RegionOccupyStatus`](https://github.com/CWolfs/MissionControl/issues/583) - checks if all, some or none of the units are in a region
+  - [`LanceVisibleToPlayer`](https://github.com/CWolfs/MissionControl/issues/753) - checks when a player-friendly team gains visibility of a unit in the target lance
   - [`EvaluateStat`](https://github.com/CWolfs/MissionControl/issues/589) and [`EvaluateTag`](https://github.com/CWolfs/MissionControl/issues/594) - check stats and tags in any scope
   - [`EvaluateReflectedValue`](https://github.com/CWolfs/MissionControl/issues/595) - pulls a value out of the incoming message and runs a basic comparison on it. This saves needing a specific conditional for every possible message
   - [`PlayerTonnage`](https://github.com/CWolfs/MissionControl/issues/577) - checks the tonnage the player dropped with
@@ -115,6 +127,9 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Controlled by the new `CustomData` section in the `settings.json` (supports `ShallowFromModsFolder` and `DeepFromModsFolder` search modes)
 - [Custom Data: Reserved ID validation](https://github.com/CWolfs/MissionControl/issues/701)
   - The Designer creates a `reserved-ids.json` for a mod. If Mission Control detects two mods with clashing ids it warns the user so the clash can be resolved
+- [Settings: Exclude Contract Types and Toggle Custom Contract Types](https://github.com/CWolfs/MissionControl/issues/748)
+  - `ContractTypes/ExcludeContractTypes` lets players and modpacks exclude specific procedural contract types (vanilla or custom) from contract boards and new travel breadcrumbs
+  - `CustomContractTypes/Enable` toggles all procedural custom contract types on or off in one switch without breaking existing saves, Flashpoints or story contracts
 - [Custom Contract Types: Developer Mode](https://github.com/CWolfs/MissionControl/pull/642)
   - Shows certain custom contract type logic errors much more clearly when making contract types
   - Set with `CustomContractTypes/DeveloperMode` in the `settings.json`
@@ -148,6 +163,8 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Complete the delay early and run its `Results`, or cancel it entirely and run nothing
 - [Contract Builder: `SetTeamByTag` Result now supports `AbstractActor` team transfers](https://github.com/CWolfs/MissionControl/issues/729)
 - Contract Builder: `TagUnitsInRegion` Result now supports tagging units (Mechs, vehicles and turrets) as well as buildings
+- Contract Builder: `SetUnitsInRegionToBeTaggedObjectiveTargets` Result now supports `ExcludedTags` and clamps or auto-succeeds linked `DestroyXUnits` objectives if collateral damage leaves too few eligible buildings
+- Contract Builder: Optional `RegionGuid` camera focus and highlight/beacon fallback support on `Generic`, `DestroyXUnits` and `DefendXUnits` objectives
 - [Contract Builder: `EndContractRetreat` Result supports overriding good faith / bad faith](https://github.com/CWolfs/MissionControl/issues/643)
 - [Contract Builder: Triggers support `TriggerOnlyOnce`](https://github.com/CWolfs/MissionControl/issues/682)
   - Triggers still only trigger once by default but can now be set to trigger multiple times
@@ -178,6 +195,7 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 
 ## 🐛 Bug Fixes
 
+- [Contract Generation: Map requirement checks could remove contracts from later maps](https://github.com/CWolfs/MissionControl/issues/747)
 - [Random Spawns: Units spawning half in the ground](https://github.com/CWolfs/MissionControl/issues/380)
   - Fixed ground height validation, spawn bailout state and vehicle ground alignment
 - [Random Spawns: Rare spawns in deep water](https://github.com/CWolfs/MissionControl/issues/272)
@@ -261,10 +279,10 @@ This is a big update so replacing the whole folder is the safest approach.
 
 - Copy `bundles/common-assets-bundle` to the `bundles` folder
 
-### Copy and overwrite the Blackout contract type builds
+### Copy the bundled custom contract types
 
-- Copy and overwrite the `contractTypeBuilds/Blackout` folder
-- If you edited the old Blackout build files then remake your changes in the new files
+- Copy and overwrite `contractTypeBuilds/Blackout` (re-saved with Designer - if you edited the old Blackout build files, remake your changes in the new files)
+- Copy the three new custom contract types (`ArtilleryAssault`, `GuerillaWarfare`, `HoldTheLine`) from `contractTypeBuilds/` and `overrides/` into your `Mods/MissionControl` folder
 
 ### Copy and overwrite the Solo Duel Life Lesson contract
 
@@ -301,7 +319,11 @@ Edit `settings.json` (and/or your `settings.user.json` / `settings.modpack.json`
   "Search": true,
   "SearchType": "ShallowFromModsFolder"
 },
+"ContractTypes": {
+  "ExcludeContractTypes": []
+},
 "CustomContractTypes": {
+  "Enable": true,
   "DeveloperMode": false,
   "Accessibility": {
     "AllowCameraShake": true

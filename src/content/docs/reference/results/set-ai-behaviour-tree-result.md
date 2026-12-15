@@ -16,7 +16,7 @@ To assign a behaviour tree when a lance spawns instead of mid-combat, you can al
 | `Type` | true | `SetAIBehaviourTree` | Result type identifier. |
 | `UnitGroupType` | true | `Lance` | Scope of the target GUID: `Team`, `Lance` or `Unit`. |
 | `UnitTypeGuid` | true | `""` | Encounter GUID of the team, lance spawner or unit spawner receiving the AI order. |
-| `BehaviourTree` | true | `CoreAITree` | BattleTech `BehaviorTreeIDEnum` value to assign (for example `CoreAITree`, `SimpleMoveToDestinationTree`, `TurretAITree`, `AggressiveAITree`, etc.). |
+| `BehaviourTree` | true | `CoreAITree` | Supported vanilla `BehaviorTreeIDEnum` name (`CoreAITree`, `DoNothingTree`, `FollowRouteAITree`, `FleeAITree`, `PatrolAndShootAITree`, `TutorialSprintAITree`, `FollowRouteOppFireAITree`, `PanzyrAITree`) or a custom registered tree such as `BreakthroughAITree` (ID `1000`). Accepts case-insensitive names or numeric IDs. |
 
 ## Example
 

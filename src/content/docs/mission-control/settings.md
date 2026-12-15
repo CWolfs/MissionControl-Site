@@ -74,6 +74,8 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
     "MatchAllyLanceCountToEnemy": false,
     "DropWeightInfluence": {
       "Enable": false,
+      "EnemySpawnInfluenceMax": 0.9,
+      "AllySpawnInfluenceMax": 0.9,
       "EnemySpawnInfluencePerHalfSkullAbove": 0.1,
       "AllySpawnInfluencePerHalfSkullAbove": -0.1,
       "EnemySpawnInfluencePerHalfSkullBelow": -0.1,
@@ -113,6 +115,7 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
     "EnableForStory": false,
     "ExcludeContractTypes": ["SoloDuel", "DuoDuel"],
     "IncreaseBoundarySizeByPercentage": 0.3,
+    "Version": 2,
     "Overrides": [
       {
         "MapId": "mapGeneral_frigidSteppes_iTnd",
@@ -137,6 +140,10 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
         "MapId": "mapGeneral_desertDam_aDes",
         "ContractTypeName": "SimpleBattle",
         "IncreaseBoundarySizeByPercentage": 0.55
+      },
+      {
+        "ContractTypeName": "AmbushConvoy",
+        "IncreaseBoundarySizeByPercentage": 0.2
       }
     ]
   },
@@ -145,8 +152,8 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
     "EnableForFlashpoints": true,
     "EnableForStory": false,
     "ExcludeContractTypes": ["SoloDuel", "DuoDuel"],
-    "MinDistanceForZone": 50,
-    "MaxDistanceForZone": 288,
+    "MinDistanceForZone": 200,
+    "MaxDistanceForZone": 300,
     "DisorderlyWithdrawalCompatibility": false
   },
   "AI": {
@@ -165,6 +172,10 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
       "MinBuffer": 100,
       "MaxBuffer": 200
     }
+  },
+  "CustomData": {
+    "Search": true,
+    "SearchType": "ShallowFromModsFolder"
   },
   "ContractTypes": {
     "ExcludeContractTypes": []
@@ -207,6 +218,7 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
 | DynamicWithdraw                           | [Object](/mission-control/features/dynamic-withdraw/)    | N/A     | Settings for having a real withdraw. A extraction point appears and you must get there                                       |
 | AI                                        | [Object](#ai)                    | N/A     | Settings for AI                                                                                                              |
 | Spawners                                  | [Object](#spawners)              | N/A     | Settings for the spawn system                                                                                                |
+| CustomData                                | [Object](#custom-data)           | N/A     | Settings for scanning other mods for `mcData` folders (custom contract type builds, overrides, portraits and props)          |
 | ContractTypes                             | [Object](#contract-types)        | N/A     | Settings for filtering which procedural contract types can generate in the game                                              |
 | CustomContractTypes                       | [Object](#custom-contract-types) | N/A     | Settings for custom contract types (enable toggle, developer warnings and accessibility)                                     |
 
@@ -309,6 +321,13 @@ See [Dynamic Withdraw Docs](/mission-control/features/dynamic-withdraw/)
 | --------- | ------- | ------- | -------------------------------------------------------------------------------- |
 | MinBuffer | `100`   | N/A     | The distance that a lance _must_ spawn beyond / away from the encounter boundary |
 | MaxBuffer | `200`   | N/A     | The distance that a lance _must_ spawn within / close to the encounter boundary  |
+
+### Custom Data
+
+| Path       | Default                 | Example                                         | Details |
+| ---------- | ----------------------- | ----------------------------------------------- | ------- |
+| Search     | `true`                  | `true` or `false`                               | Scans other mod folders for an `mcData` directory containing custom contract type builds, overrides, portraits and props |
+| SearchType | `ShallowFromModsFolder` | `ShallowFromModsFolder` or `DeepFromModsFolder` | Controls whether Mission Control checks only top-level mod folders or searches recursively under `Mods/` |
 
 ### Contract Types
 
