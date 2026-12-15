@@ -12,13 +12,64 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--text);
   font-family: var(--body);
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  --main-glow-a: rgba(255, 170, 0, 0.055);
+  --main-glow-b: rgba(79, 209, 255, 0.055);
+  background:
+    linear-gradient(to bottom, var(--bg) 0%, rgba(8, 10, 14, 0.45) 72px, transparent 180px),
+    linear-gradient(to right, transparent 0%, rgba(8, 10, 14, 0.36) 22%, rgba(8, 10, 14, 0.44) 50%, rgba(8, 10, 14, 0.36) 78%, transparent 100%),
+    radial-gradient(ellipse 65% 42% at 10% 18%, var(--main-glow-a), transparent 68%),
+    radial-gradient(ellipse 60% 42% at 92% 48%, var(--main-glow-b), transparent 68%),
+    radial-gradient(ellipse 55% 38% at 18% 85%, var(--main-glow-a), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='110' viewBox='0 0 56 96'%3E%3Cpath d='M28 0L56 16M28 0L0 16V48L28 64L56 48M28 64V96' fill='none' stroke='%238fa1b8' stroke-opacity='0.075' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Match main's ambient glow tone to the hero above it on single-product pages. */
+.hero-mc + main {
+  --main-glow-a: rgba(255, 170, 0, 0.06);
+  --main-glow-b: rgba(255, 170, 0, 0.035);
+}
+
+.hero-designer + main {
+  --main-glow-a: rgba(79, 209, 255, 0.055);
+  --main-glow-b: rgba(79, 209, 255, 0.035);
+}
+
+/* Subtle divider seam and centred accent highlight between the hero and main hex canvas. */
+.hero + main {
+  border-top: 1px solid var(--line);
+}
+
+.hero + main::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 70%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 25%, var(--line-strong) 75%, transparent);
+  pointer-events: none;
+}
+
+.hero-mc + main::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 170, 0, 0.45) 50%, transparent);
+}
+
+.hero-designer + main::before {
+  background: linear-gradient(90deg, transparent, rgba(79, 209, 255, 0.45) 50%, transparent);
 }
 
 h1,
@@ -411,7 +462,7 @@ img.hero-video {
 .section {
   max-width: calc(var(--max) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: clamp(64px, 9vw, 120px) var(--gutter);
+  padding: clamp(56px, 7vw, 96px) var(--gutter);
 }
 
 .section-head {
@@ -555,49 +606,62 @@ a.feature:hover {
   font-size: 15px;
 }
 
-/* Workflow steps (Designer) */
+/* Workflow steps (Designer) - connected horizontal track, no boxed cards or 01/02/03/04 badges. */
 .steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  counter-reset: step;
+  gap: 0 32px;
+  border-top: 1px solid var(--line-strong);
 }
 
 .step {
-  padding: 24px;
-  counter-increment: step;
+  position: relative;
+  padding: 24px 0 4px;
 }
 
 .step::before {
-  content: counter(step, decimal-leading-zero);
-  display: block;
-  margin-bottom: 14px;
-  font-family: var(--display);
-  font-size: 28px;
-  color: var(--designer);
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--designer);
 }
 
 .step h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 19px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.step:not(:last-child) h3::after {
+  content: '\2192';
+  color: var(--text-faint);
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 16px;
 }
 
 .step p {
   color: var(--text-dim);
   font-size: 15px;
+  line-height: 1.55;
 }
 
-/* Dead Claim strip */
+/* Showcase strips (Prop Studio, Dead Claim) */
 .showcase-strip {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 32px;
   align-items: center;
   padding: clamp(28px, 5vw, 56px);
-  background:
-    radial-gradient(ellipse at 0% 100%, rgba(255, 170, 0, 0.14), transparent 60%),
-    radial-gradient(ellipse at 100% 0%, rgba(79, 209, 255, 0.12), transparent 60%),
-    var(--bg-card);
+  background: var(--bg-card);
 }
 
 .showcase-strip h2 {
@@ -608,6 +672,25 @@ a.feature:hover {
 .showcase-strip p {
   color: var(--text-dim);
   margin-bottom: 26px;
+}
+
+/* Full-bleed tonal band separating adjacent hex-canvas sections without floating divider lines. */
+.section-band {
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(13, 17, 24, 0.9);
+}
+
+.section-band .section {
+  padding-top: clamp(56px, 6.5vw, 88px);
+  padding-bottom: clamp(56px, 6.5vw, 88px);
+}
+
+.showcase-strip-flush {
+  padding: 0;
+  background: none;
+  gap: clamp(28px, 4vw, 56px);
 }
 
 .showcase-media {
@@ -695,9 +778,35 @@ a.feature:hover {
   color: var(--text);
 }
 
-/* Join */
-.join {
+/* Join - full-bleed closing band above the footer */
+.section.join {
+  position: relative;
+  max-width: none;
+  margin-top: clamp(20px, 3vw, 40px);
+  padding: clamp(64px, 8vw, 104px) var(--gutter);
   text-align: center;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(to bottom, rgba(12, 16, 22, 0.86), rgba(10, 13, 18, 0.94));
+}
+
+.section.join::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 60%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 30%, var(--line-strong) 70%, transparent);
+  pointer-events: none;
+}
+
+.hero-mc + main .section.join::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 170, 0, 0.4) 50%, transparent);
+}
+
+.hero-designer + main .section.join::before {
+  background: linear-gradient(90deg, transparent, rgba(79, 209, 255, 0.4) 50%, transparent);
 }
 
 .join .section-head {
@@ -781,11 +890,20 @@ a.feature:hover {
   }
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 32px;
+    border-top: none;
+  }
+  .step {
+    border-top: 1px solid var(--line-strong);
+  }
+  .step:not(:last-child) h3::after {
+    content: none;
   }
 }
 
 @media (max-width: 520px) {
   .steps {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
