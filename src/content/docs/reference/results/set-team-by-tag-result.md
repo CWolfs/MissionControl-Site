@@ -2,21 +2,21 @@
 title: "Set Team By Tag Result"
 sidebar:
   label: "Set Team By Tag"
-audit: pending
+audit: checked
 ---
-The `SetTeamByTag` result sets the team of any tagged unit by the specified tag.
+The `SetTeamByTag` result transfers any matching **living units** (`AbstractActor` - 'Mechs, vehicles and turrets) and **buildings** matching all specified encounter tags onto a new team.
 
-This currently only supports `Buildings`.
+When transferring living `AbstractActor` units, Mission Control updates encounter tags, handles mid-turn activation safely, moves the actors into a new lance on the target team, assigns `CoreAITree` if moving away from `Player1`, refreshes `Player1` HUD portraits if needed, updates in-world UI when transferring to or from `NeutralToAll`, rebuilds visibility caches and Fog of War, alerts affected lances when `AlertLance` is `true`, and publishes `CombatantSwitchedTeams`. Dead units are skipped.
 
 ## Properties
 
-| Property   | Required | Default        | Details                                                                                                                                                                                                |
-| ---------- | -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Type       | true     | `SetTeamByTag` | -                                                                                                                                                                                                      |
-| Team       | true     | -              | Team to change units to.<br /><br />Supported teams are: `Player1`, `Player2`, `Employer`, `Target`, `TargetAlly`, `NeutralToAll`, `HostileToAll`, `World`                                             |
-| Tags       | true     | -              | Tags to identify the unit(s) you wish to change team. If multiple are provided then ALL must match.                                                                                                    |
-| AlertLance | false    | `true`         | Specifies if the lance should be on alert after they change team. Certain behaviours in the AI depend on a lance being in alert mode, such as the main combat behaviours and hunting last seen enemies |
-| ApplyTags  | false    | -              | Tags to add to units when they change team                                                                                                                                                             |
+| Property     | Required | Default        | Details                                                                                                                                                    |
+| ------------ | -------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Type`       | true     | `SetTeamByTag` | Result type identifier.                                                                                                                                    |
+| `Team`       | true     | -              | Target team: `Player1`, `Player2`, `Employer`, `EmployersAlly`, `Target`, `TargetAlly`, `NeutralToAll`, `HostileToAll`, `World`.                           |
+| `Tags`       | true     | -              | Encounter tags to match. If multiple tags are provided, **all** must match on the unit or building.                                                        |
+| `AlertLance` | false    | `true`         | Alerts the affected lance(s) after changing team so AI combat behaviours activate immediately.                                                             |
+| `ApplyTags`  | false    | `[]`           | Extra encounter tags to add to matched units or buildings after changing team (also applied if an actor is already on the target team).                    |
 
 ## Example
 
@@ -24,8 +24,8 @@ This currently only supports `Buildings`.
 {
   "Type": "SetTeamByTag",
   "Team": "Employer",
-  "Tags": ["defend_building_3b"],
-  "AlertLance": false,
-  "ApplyTags": ["defected_building"]
+  "Tags": ["defector_lance"],
+  "AlertLance": true,
+  "ApplyTags": ["joined_employer"]
 }
 ```

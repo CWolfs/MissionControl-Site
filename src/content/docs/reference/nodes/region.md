@@ -1,23 +1,21 @@
 ---
 title: "Region"
-audit: pending
+audit: checked
 ---
-The `Region` node allows for creation of regions in the map. These are used for various purposes like trigger points, ensuring the player/AI stays within an area and using it for randomly selecting units/buildings within the region.
+The `Region` node creates regions on the map - either the encounter's playable `Boundary` or hexagonal `Normal` regions used for triggers, objectives, artillery targets, AI bounds and unit/building queries.
 
 ## Boundary
 
-This node defines the `Encounter` boundaries. This is effectively what the player will consider the 'map boundary', however, the real map boundary is always 2k by 2k in size. The `Encounter` boundary is the playable space within the map.
+Defines the encounter's playable boundary inside BattleTech's `2048 × 2048` map grid.
 
-| Property | Required | Default    | Details                                                      |
-| -------- | -------- | ---------- | ------------------------------------------------------------ |
-| Name     | true     | -          | Name of the Node that will be used for the Unity game object |
-| Type     | true     | `Region`   | Type of node                                                 |
-| SubType  | true     | `Boundary` | Subtype of node                                              |
-| Position | false    | -          | Position of the center of the boundary region.               |
-| Width    | false    | `800`      | Width measure of the map (maximum of `2000`)                 |
-| Length   | false    | `800`      | Length measure of the map (maximum of `2000`)                |
-
-#### Example
+| Property   | Required | Default    | Details                                                    |
+| ---------- | -------- | ---------- | ---------------------------------------------------------- |
+| `Name`     | true     | -          | Name of the node used for the Unity game object.           |
+| `Type`     | true     | `Region`   | Type of node.                                              |
+| `SubType`  | true     | `Boundary` | Subtype of node.                                           |
+| `Position` | false    | -          | World or local position of the centre of the boundary.     |
+| `Width`    | false    | `800`      | Width of the playable area (maximum around `2000`).        |
+| `Length`   | false    | `800`      | Length of the playable area (maximum around `2000`).       |
 
 ```json
 {
@@ -25,7 +23,7 @@ This node defines the `Encounter` boundaries. This is effectively what the playe
   "Type": "Region",
   "SubType": "Boundary",
   "Position": {
-    "Type": "World", // World, Local
+    "Type": "World",
     "Value": { "x": 0, "y": 0, "z": 0 }
   },
   "Width": 1024,
@@ -35,42 +33,35 @@ This node defines the `Encounter` boundaries. This is effectively what the playe
 
 ## Normal
 
-This node defines the `Encounter` boundaries. This is effectively what the player will consider the 'map boundary', however, the real map boundary is always 2k by 2k in size. The `Encounter` boundary is the playable space within the map.
+Defines a hexagonal gameplay region on the terrain (such as an occupation zone, target zone, evac zone, danger zone or trigger area).
 
-| Property                        | Required | Default                | Details                                                                                                                                                                                                                                                                                                     |
-| ------------------------------- | -------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name                            | true     | -                      | Name of the Node that will be used for the Unity game object                                                                                                                                                                                                                                                |
-| Type                            | true     | `Region`               | Type of node                                                                                                                                                                                                                                                                                                |
-| SubType                         | true     | `Normal`               | Subtype of node                                                                                                                                                                                                                                                                                             |
-| Position                        | false    | -                      | Position of the center of the boundary region.                                                                                                                                                                                                                                                              |
-| Rotation                        | false    | -                      | Regions are hexigon in shape. Rotating them can affect the trigger area and may be useful under specific situations.                                                                                                                                                                                        |
-| Guid                            | false    | -                      | A [UUIDv4](https://www.uuidgenerator.net/) that you then use in the contract json.                                                                                                                                                                                                                          |
-| ObjectiveGuid                   | false    | -                      | Guid of the associated objective (if there is one)                                                                                                                                                                                                                                                          |
-| Radius                          | false    | `0`                    | Radius of the hexigon region                                                                                                                                                                                                                                                                                |
-| RegionDefId                     | false    | `regionDef_TargetZone` | Affects the region colour and the message on hover, like 'Target'. <br/><br/>Usable: `regionDef_Positive`, `regionDef_Negative`, `regionDef_HostileDropZone`, `regionDef_EvacZone`, `regionDef_DangerZone`, `regionDef_CaptureZone`, `regionDef_TargetZone`, `regionDef_EscortZone`, `regionDef_DenialZone` |
-| ShowHexWhenActive               | false    | `true`                 | If true, when the region is active and is there is a valid objective linking to it that 'ShouldDisplayMapElements' (which means non-complete, non-ignored, active, display to user Objectives) is 'true' - then the hex is displayed for the Region                                                         |
-| AlwaysShowRegionWhenActive      | false    | `false`                | When this is true and the Region is active - the Region will show regardless of if any linking Objective that has ''ShouldDisplayMapElements' (which means non-complete, non-ignored, active, display to user Objectives) set to 'true' has been completed or not.                                          |
-| ShowPreviewOfRegionWhenInactive | false    | `false`                | If the Region is inactive it will show the Region hint UI element (e.g. Future Target). When it is active this will disappear (and be replaced with the active version if the Region is set to display                                                                                                      |
+| Property                          | Required | Default                | Details                                                                                                                                                                                                                                         |
+| --------------------------------- | -------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Name`                            | true     | -                      | Name of the node used for the Unity game object.                                                                                                                                                                                                |
+| `Type`                            | true     | `Region`               | Type of node.                                                                                                                                                                                                                                   |
+| `SubType`                         | true     | `Normal`               | Subtype of node.                                                                                                                                                                                                                                |
+| `Guid`                            | true     | -                      | [UUIDv4](https://www.uuidgenerator.net/) used to reference this region from objectives, triggers, conditionals, results and contract overrides.                                                                                                 |
+| `Position`                        | false    | -                      | World or local position of the centre of the region (usually stored in the per-map override `.jsonc`).                                                                                                                                          |
+| `Radius`                          | false    | `70`                   | Radius of the hexagonal region in metres (falls back to `70.71` if `<= 0`).                                                                                                                                                                     |
+| `RegionDefId`                     | false    | `regionDef_TargetZone` | Controls the terrain highlight colour and hover label. Supported values: `regionDef_Positive`, `regionDef_Negative`, `regionDef_HostileDropZone`, `regionDef_EvacZone`, `regionDef_DangerZone`, `regionDef_CaptureZone`, `regionDef_TargetZone`, `regionDef_EscortZone`, `regionDef_DenialZone`. |
+| `ShowHexWhenActive`               | false    | `true`                 | When `true`, displays the terrain hex fill whenever the region is active and linked to a visible, incomplete objective (or when `AlwaysShowRegionWhenActive` is `true`).                                                                        |
+| `AlwaysShowRegionWhenActive`      | false    | `false`                | When `true`, keeps the region visible while active even without an active linked objective.                                                                                                                                                     |
+| `ShowPreviewOfRegionWhenInactive` | false    | `false`                | When `true`, shows the inactive region preview hint UI (for example "Future Target") before the region becomes active.                                                                                                                          |
 
-#### Example
+:::note
+Legacy `Rotation` and `ObjectiveGuid` fields may still appear in older build files, but `RegionBuilder` currently ignores `Rotation` and links regions via the Objective node's `RegionGuid` property instead.
+:::
 
 ```json
 {
   "Name": "Region_Investigate_Blackout",
   "Type": "Region",
   "SubType": "Normal",
-  "Guid": "e7e9f35b-7ed8-404e-9dae-69be61de2dd3", // Must match the region guid in the contract .json
-  "ObjectiveGuid": "786166e2-22ea-45c1-9786-68df31958bd8", // Must match the objective guid in the build file to link to
+  "Guid": "e7e9f35b-7ed8-404e-9dae-69be61de2dd3",
   "RegionDefId": "regionDef_TargetZone",
   "Position": {
-    // Usually used in the map override file
-    "Type": "World", // World, Local
+    "Type": "World",
     "Value": { "x": -320, "y": 0, "z": 260 }
-  },
-  "Rotation": {
-    // Usually used in the map override file
-    "Type": "World", // World, Local
-    "Value": { "x": 0, "y": 0, "z": 0 }
   },
   "Radius": 160,
   "ShowHexWhenActive": true,

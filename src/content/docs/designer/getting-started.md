@@ -65,15 +65,19 @@ Once a map is open in Encounter Designer:
 
 | Input | Action |
 | --- | --- |
-| `W` `A` `S` `D` | Move the free camera |
-| `Q` / `E` | Move the camera down / up |
-| Hold `Shift` | Move faster |
-| Hold `Space` + `W`/`A`/`S`/`D` | Pan flat along X and Z without changing height |
+| Hold `Right-click` + Mouse | Free-look camera |
+| Hold `Right-click` + `W` `A` `S` `D` | Fly the free camera |
+| `Q` / `E` | Move the camera up / down |
+| Hold `Right-click` + `Shift` + `W`/`A`/`S`/`D` | Fly faster |
+| Hold `Right-click` + `Space` + `W`/`A`/`S`/`D` | Pan flat along X and Z without changing height |
+| `Middle-click` + Drag / Scroll Wheel | Pan on screen plane / zoom in and out |
 | `F` | Frame the currently selected object |
 | `O` | Toggle bird's-eye top-down view |
-| `R` / `T` / `V` | Switch gizmo transform modes / vertex snapping |
-| `Ctrl+C` / `Ctrl+V` / `Ctrl+D` | Copy, paste or duplicate selected items |
-| `Esc` | Deselect / cancel current action |
+| `R` / `T` / `V` | Move gizmo / Rotate gizmo / Vertex snapping |
+| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` / `Ctrl+D` | Copy, cut, paste or duplicate selected items |
+| `Esc` | Deselect / cancel prop placement |
+
+See the full [Interface Tour](/designer/interface/) for all panels, context menus, autosave settings and shortcuts.
 
 ## Next steps
 

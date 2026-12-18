@@ -2,81 +2,87 @@
 title: "Delay Result"
 sidebar:
   label: "Delay"
-audit: pending
+audit: checked
 ---
-The `Delay` result is a special result. It wraps a list of results to run after a specified delay. The delay can be time-based in seconds, round-based or turn phase-based. This result also supports a flexible logic flow control which allows for executing different results based on a conditional check with `SkipIf` and `ResultsIfSkipped` properties.
+The `Delay` result wraps a list of child `Results` to execute after a wait period - measured in seconds (`Time`), rounds (`Rounds`), or turn phases (`Phases`). If more than one wait axis is set, whichever finishes first completes the delay.
 
-You can use this flexible logic flow to create some flexible situations, prevent needless waits that `Delay` might cause if objectives are completed quickly and prevent any `Objective` softlocks.
-
-**This conditional check and execution of 'ResultsIfSkipped' will run regardless of the time delay if the conditional is satisfied. The 'Results' will no longer be run after 'ResultsIfSkipped' is run.**
+`Delay` also supports flexible flow control via `SkipIf` + `ResultsIfSkipped`, `CompleteEarlyTriggers`, and `CancelTriggers`, so you can avoid needless waits or objective soft-locks when the player completes a stage quickly. Re-triggering an already active or completed `Delay` is ignored, and active delays persist across mid-combat saves.
 
 ## Properties
 
-| Property         | Required | Default | Details                                                                                                                                                                                                                                |
-| ---------------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Type             | true     | `Delay` | -                                                                                                                                                                                                                                      |
-| Name             | true     | -       | Human readable name for helping the developer follow the flow                                                                                                                                                                          |
-| Time             | false    | `-1`    | Time in seconds to delay the `Results`.<br /><br />This executes immediately when the timelimit is complete activation                                                                                                                 |
-| Rounds           | false    | `-1`    | Number of rounds to delay the `Results` activation.<br /><br />This executes the `Results` at the `OnRoundBegin` hook                                                                                                                  |
-| Phases           | false    | `-1`    | Number of phases to delay the `Results` activation.<br /><br />This executes the `Results` at the `OnPhaseBegin` hook                                                                                                                  |
-| SkipIf           | false    | `null`  | Embedded `Trigger` that watches for a condition to be satisifed. If that is satisifed then it will immediately execute the `ResultsIfSkipped` and the `Delay` trigger will be marked as `complete` and no longer execute the `Results` |
-| Results          | true     | `-1`    | Array of `Results` to execute after the `Delay` time, round or phase period is finished.                                                                                                                                               |
-| ResultsIfSkipped | false    | `null`  | Tags to add to units                                                                                                                                                                                                                   |
+| Property                | Required | Default                  | Details                                                                                                                                                                                       |
+| ----------------------- | -------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Type`                  | true     | `Delay`                  | Result type identifier.                                                                                                                                                                       |
+| `Name`                  | false    | `"Unnamed Delay Result"` | Human-readable name used in logs and Designer.                                                                                                                                                |
+| `Time`                  | false    | `-1`                     | Wait time in seconds (`<= 0` disables). Executes once the elapsed time completes.                                                                                                             |
+| `Rounds`                | false    | `-1`                     | Full rounds to wait (`<= 0` disables). Checked on `OnRoundBegin` (`roundCount > Rounds`), so `Rounds: 2` waits 2 full rounds and fires on the 3rd `OnRoundBegin`.                            |
+| `Phases`                | false    | `-1`                     | Full phases to wait (`<= 0` disables). Checked on `OnPhaseBegin` (`phaseCount > Phases`), matching `Rounds` semantics.                                                                        |
+| `Results`               | true     | -                        | Array of `Results` executed when the delay completes normally (or when a `CompleteEarlyTriggers` entry fires).                                                                                |
+| `SkipIf`                | false    | `null`                   | Skip configuration object (`Type`, `Execution`, `Triggers` - see below). When satisfied, executes `ResultsIfSkipped` instead of `Results` and cleans up all delay triggers.                   |
+| `ResultsIfSkipped`      | false    | `null`                   | Array of `Results` executed when `SkipIf` fires (instead of `Results`).                                                                                                                       |
+| `CompleteEarlyTriggers` | false    | `null`                   | Optional array of trigger objects attached when the delay activates. If any trigger succeeds, the remaining wait is skipped and normal `Results` execute immediately.                         |
+| `CancelTriggers`        | false    | `null`                   | Optional array of trigger objects attached when the delay activates. If any trigger succeeds, the delay is cancelled cleanly without running `Results` or `ResultsIfSkipped`.                   |
+
+### `SkipIf` Properties
+
+| Property    | Required | Default                    | Details                                                                                                                                                                          |
+| ----------- | -------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Type`      | false    | `"WatchFromContractStart"` | When the `SkipIf` triggers watch: `"WatchFromContractStart"` (registered at contract start, can fire before the delay activates), `"WatchDuringDelay"` (attached only once the delay activates), or `"CheckAtEndOfDelay"` (evaluated immediately when the delay finishes). |
+| `Execution` | false    | `"ImmediateOnSuccess"`     | When `ResultsIfSkipped` runs: `"ImmediateOnSuccess"` (runs right away when `SkipIf` fires, or immediately on delay activation if pre-fired) or `"AfterDelay"` (waits until the delay finishes, then runs `ResultsIfSkipped` instead of `Results`). |
+| `Triggers`  | true     | -                          | Array of trigger objects (`TriggerOn`, `Conditionals`, optional `SucceedOn` / `Name` / `Description`).                                                                           |
 
 ## Examples
 
-### Simple
+### Simple Delay
 
 ```json
 {
   "Type": "Delay",
-  "Time": 2, // Delay the results by 2 seconds allowing the camera focus to arrive at the specified position
+  "Name": "Wait for camera focus",
+  "Time": 2,
   "Results": [
     {
-      "Type": "SetState",
+      "Type": "SetStatus",
       "EncounterGuid": "38a28d0b-4688-41b5-a9e8-825a55c38c93",
-      "State": "Active"
+      "Status": "Active"
     }
   ]
 }
 ```
 
-### Flexible
-
-Sometimes you want to be more flexible with the logic flow and provide optional situations that can skip some logic flow and take another route.
-You can achieve this with a combination of `SkipIf` conditions and `ResultsIfSkipped`.
-
-Below is an example from the `Blackout` custom contract type.
+### `SkipIf`, `CompleteEarlyTriggers` and `CancelTriggers`
 
 ```json
-/*
-  If the 'Destroy Invading Lance' objective is completed before the turrets activate
-  Then immediately activate the enemy turret event for Phase 2 OR just end the game.
-  This prevents any pauses between destroying the enemy lance and the enemy turrets activating.
-  It also prevents any Objective soft locks.
-*/
 {
   "Type": "Delay",
   "Name": "Activate 3a Turrets",
   "Rounds": 2,
   "SkipIf": {
-    "TriggerOn": "OnObjectiveUpdated",
-    "Conditionals": [
+    "Type": "WatchFromContractStart",
+    "Execution": "ImmediateOnSuccess",
+    "Triggers": [
       {
-        "Type": "ObjectiveStatusConditional",
-        "Guid": "bfa3d339-c304-4fba-87db-ac725acb4c10", // Chunk_Stage_Post_3a Destroy Invading Lance
-        "Status": "Success"
+        "TriggerOn": "OnObjectiveUpdated",
+        "Conditionals": [
+          {
+            "Type": "ObjectiveStatusConditional",
+            "Guid": "bfa3d339-c304-4fba-87db-ac725acb4c10",
+            "Status": "Success"
+          }
+        ]
       }
     ]
   },
+  "CompleteEarlyTriggers": [],
+  "CancelTriggers": [],
   "Results": [
     {
-      "Type": "SetStateAtRandom",
+      "Type": "SetStatusAtRandom",
       "EncounterGuids": [
-        "1fdeca88-c2d9-46af-b443-cf95aae707b6", // Chunk_Stage_Post_3a_Enemy_Turrets
-        "832ae497-f3d3-467f-b4da-8e95a3d757b0" // Chunk_Stage_Post_3a_Friendly_Turrets
+        "1fdeca88-c2d9-46af-b443-cf95aae707b6",
+        "832ae497-f3d3-467f-b4da-8e95a3d757b0"
       ],
-      "State": "Active"
+      "Status": "Active"
     }
   ],
   "ResultsIfSkipped": [
@@ -84,14 +90,14 @@ Below is an example from the `Blackout` custom contract type.
       "Type": "TriggerResultAtRandom",
       "Results": [
         {
-          "Type": "SetState",
-          "EncounterGuid": "1fdeca88-c2d9-46af-b443-cf95aae707b6", // Chunk_Stage_Post_3a_Enemy_Turrets
-          "State": "Active"
+          "Type": "SetStatus",
+          "EncounterGuid": "1fdeca88-c2d9-46af-b443-cf95aae707b6",
+          "Status": "Active"
         },
         {
           "Type": "IgnoreChunks",
           "EncounterGuids": [
-            "1fdeca88-c2d9-46af-b443-cf95aae707b6" // Chunk_Stage_Post_3a_Enemy_Turrets
+            "1fdeca88-c2d9-46af-b443-cf95aae707b6"
           ]
         }
       ]

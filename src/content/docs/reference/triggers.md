@@ -1,36 +1,52 @@
 ---
 title: "Triggers"
-audit: pending
+audit: checked
 ---
 BattleTech's encounter system makes use of a `Trigger`, `Condition` and `Result` system.
 
-- A `Trigger` is an event that is sent out. For example, `OnEncounterBegin`, `OnObjectiveUpdated` or `OnDialogueComplete`
-- A `Condition` is a check on a set criteria to determine if the linked `Result` should run. For example, if an objective's status is 'Success'
-- A `Result` is an action that is taken. This can be anything like activate another `Chunk`, enable an `Objective`, change the `Camera` focus or fire artillery
+- A `Trigger` listens for an event message - for example, `OnEncounterBegin`, `OnObjectiveUpdated`, `OnDialogueComplete` or `OnLanceDestroyed`.
+- A `Conditional` checks criteria to decide whether the trigger's `Results` should run - for example, whether an objective's status is `Success`.
+- A `Result` performs an action - for example, activating a `Chunk`, enabling an `Objective`, focusing the camera, firing artillery or changing team relationships.
 
-If you think of `Chunks` as the building blocks of a contract type then `Triggers` introduce the logic that chains the `Chunks` together. They can listen to things like if a unit enters a region, or if a unit is destroyed - then run an action (named a `Result`) to do something like activate a new `Chunk` or end the game, for example.
-
-Very basic contract types, like `Solo Duel` and `Duo Duel` do not use `Triggers`. This is because some `Chunks` do contain some basic logic associated with them depending on their chunk subtype, such as a `DestroyWholeLance` that contains a `DestroyLance` objective in the chunk. For anything more complex, a combination of `Chunk` logic plus `Triggers` are required - like for `Blackout` contract type.
+If `Chunks` are the building blocks of a contract type, `Triggers` provide the logic that connects them together. Very simple contract types like `SoloDuel` and `DuoDuel` don't need `Triggers` because their chunks have built-in logic (such as `DestroyWholeLance`), whereas more complex contracts like `Blackout`, `ArtilleryAssault`, `GuerillaWarfare` and `HoldTheLine` combine chunks with triggers.
 
 ## Properties
 
-| Property     | Required | Default | Details                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------ | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name         | true     | -       | Human readable name for the modder to help understand the logic flow                                                                                                                                                                                                                                                                                                                                                          |
-| TriggerOn    | true     | -       | Trigger message type name from BT enum `MessageCenterMessageType` or MC enum of [MessageTypes](https://github.com/CWolfs/MissionControl/blob/master/src/Core/EncounterMessages/MessageTypes.cs). <br /><br />For example: `OnObjectiveUpdated`, `OnEncounterStateChanged` and `OnLanceSpawned`                                                                                                                                |
-| Description  | true     | -       | Developer description to help follow the logic flow                                                                                                                                                                                                                                                                                                                                                                           |
-| Conditionals | true     | -       | Array of `Conditionals`. Every time the trigger is activated the `Conditionals` will be checked for success. <br /><br />If multiple conditionals are provided then `ALL` must be successful for the trigger to be a success and run the `Results` action. <br /><br />Conditional examples: `AlwaysTrueConditional`, `ObjectiveStatusConditional`, `EncounterObjectMatchesStateConditional` and `DialogueMatchesConditional` |
-| Results      | true     | -       | Array of `Results`. Once a succesful `Conditionals` check is completed then these `Results` will run.<br /><br />Results examples: `SetState`, `SetStateAtRandom`, `SetTeamByLanceSpawnerGuid`.                                                                                                                                                                                                                               |
+| Property          | Required | Default                    | Details                                                                                                                                                                                                                                   |
+| ----------------- | -------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Name`            | true     | -                          | Human-readable name to identify the trigger in logs and Designer.                                                                                                                                                                         |
+| `Type`            | false    | `"Generic"`                | Trigger builder type (defaults to `"Generic"`).                                                                                                                                                                                           |
+| `TriggerOn`       | true     | -                          | Message name from BattleTech's `MessageCenterMessageType` enum or Mission Control's custom `MessageTypes` enum (see below).                                                                                                              |
+| `Description`     | false    | `""`                       | Developer description to document what the trigger does.                                                                                                                                                                                  |
+| `TriggerOnlyOnce` | false    | `true`                     | When `true` (default), the trigger fires once after its conditionals pass and then stops listening. Set to `false` for repeatable triggers.                                                                                              |
+| `SucceedOn`       | false    | `"All"`                    | How multiple `Conditionals` are combined (`BattleTech.Framework.LogicEvaluation`): `"All"` (all must pass), `"Any"` (at least one must pass), or `"None"` (none may pass).                                                               |
+| `Conditionals`    | false    | `[AlwaysTrueConditional]`  | Array of [Conditionals](/reference/conditionals/always-true-conditional/). Evaluated whenever `TriggerOn` fires according to `SucceedOn`. Defaults to `AlwaysTrueConditional` if omitted.                                                |
+| `Results`         | true     | -                          | Array of [Results](/reference/results/set-status-result/) executed when the conditionals pass.                                                                                                                                            |
 
-## Examples
+## Mission Control Custom `TriggerOn` Messages
 
-Below is the general `Trigger` structure in a simple form. This `Trigger` is tested when any `Objective` is updated. If the `Objective` matches the specified Guid and has been marked as a success, then disable the `Region` by setting its state to `Finished`.
+In addition to vanilla BattleTech `MessageCenterMessageType` values (such as `OnEncounterBegin`, `OnObjectiveUpdated`, `OnActorDestroyed`, `OnDialogueComplete` and `OnRoundBegin`), Mission Control adds six custom messages (`MessageTypes`):
+
+| Message | ID | When it fires |
+| --- | --- | --- |
+| `OnChunkActivated` | `10000` | When a chunk transitions to `Active`. |
+| `BeforeSceneManipulation` | `10001` | Early encounter setup hook before scene manipulation runs. |
+| `OnEncounterStateChanged` | `10002` | When an encounter object changes state (active, inactive, finished). |
+| `OnLanceSpawned` | `10003` | When a lance finishes spawning. |
+| `OnDestructibleCollapsed` | `10004` | When a destructible building or prop collapses. |
+| `OnLanceDestroyed` | `10005` | When the last surviving unit in a lance (Mech, vehicle or turret) is destroyed (`actingObjectGuid` = spawner GUID, `affectedObjectGuid` = spawned lance GUID). |
+
+## Example
+
+This trigger listens for `OnObjectiveUpdated`. When the specified objective reaches `Success`, it finishes the linked region and runs once (`TriggerOnlyOnce: true`):
 
 ```json
 {
   "Name": "Trigger_Disable_Region_1",
   "TriggerOn": "OnObjectiveUpdated",
   "Description": "Disable the first region on first objective complete",
+  "TriggerOnlyOnce": true,
+  "SucceedOn": "All",
   "Conditionals": [
     {
       "Type": "ObjectiveStatusConditional",
@@ -40,9 +56,9 @@ Below is the general `Trigger` structure in a simple form. This `Trigger` is tes
   ],
   "Results": [
     {
-      "Type": "SetState",
+      "Type": "SetStatus",
       "EncounterGuid": "e7e9f35b-7ed8-404e-9dae-69be61de2dd3",
-      "State": "Finished"
+      "Status": "Finished"
     }
   ]
 }

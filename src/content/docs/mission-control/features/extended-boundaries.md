@@ -1,15 +1,15 @@
 ---
 title: "Extended Boundaries"
-audit: pending
+audit: checked
 ---
-Increase the size of the encounter to the maximum available map size. This can sometimes be as much as around four times the size!
+Extended Boundaries expands the encounter's playable boundary so contracts use far more of each map - up to the full playable area (around `1948 × 1948` inside BattleTech's `2048 × 2048` map grid).
 
-Extended boundaries can increase the size of the contract type / encounter boundary (playable area in the map). In vanilla BT, contract types never use up to the maximum playable space (2k by 2k map size). With this feature, you can expand the boundary to either the maximum size (set as `1` for the `IncreaseBoundarySizeByPercentage` value), or increase the boundary by a percentage of that current boundary size.
+In **Version 2** (the default in v1.6.0), boundaries expand symmetrically from the current encounter centre and clamp cleanly per edge to the map limits, allowing asymmetric expansion without overflowing the map. Any `IncreaseBoundarySizeByPercentage` value greater than `0.75` (for example `0.76` or `1`) expands directly to the maximum playable map size. Setting `Version` to `1` reverts to the legacy v1 expansion behaviour.
 
-`MapId` and `ContractTypeName` can be used together, or on their own. A more specific setting will override a less specific setting, and `MapId` is considered more specific than `ContractTypeName`. The priority processing order is as follows:
+`MapId` and `ContractTypeName` overrides can be used together or on their own. A more specific override always wins:
 
-```
-MapId and ContractTypeName set --overrides--> MapId set and no ContractTypeName set --overrides--> ContractTypeName set and no MapId set.
+```text
+MapId + ContractTypeName  -->  MapId only  -->  ContractTypeName only
 ```
 
 ## Settings Breakdown
@@ -20,8 +20,9 @@ MapId and ContractTypeName set --overrides--> MapId set and no ContractTypeName 
   "EnableForFlashpoints": true,
   "EnableForStory": false,
   "IncludeContractTypes": [],
-  "ExcludeContractTypes": [],
+  "ExcludeContractTypes": ["SoloDuel", "DuoDuel", "HoldTheLine", "GuerillaWarfare", "ArtilleryAssault"],
   "IncreaseBoundarySizeByPercentage": 0.3,
+  "Version": 2,
   "Overrides": [
     {
       "MapId": "mapGeneral_fallenHills_uDeso",
@@ -37,23 +38,26 @@ MapId and ContractTypeName set --overrides--> MapId set and no ContractTypeName 
       "IncreaseBoundarySizeByPercentage": 0.3
     }
   ]
-},
+}
 ```
 
-| Path                               | Required? | Default            | Example                                                                                                                                                             | Details                                                                                                                                     |
-| ---------------------------------- | --------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Enable`                           | Optional  | `true`             | `true` or `false`                                                                                                                                                   | Should this feature be enabled or not?                                                                                                      |
-| `EnableForFlashpoints`             | Optional  | `true`             | `true` or `false`                                                                                                                                                   | Enable feature for Flashpoints if `EnableFlashpointOverrides` is `true`                                                                     |
-| `EnableForStory`                   | Optional  | `false`            | `true` or `false`                                                                                                                                                   | Enable feature for Story if `EnableStoryOverrides` is `true`                                                                                |
-| `IncludeContractTypes`             | Optional  | All contract types | `["Rescue", "DestroyBase"]` would limit bounday changes to these two contract types <br /><br /> `[]` would fallback to default                                     | When set, it overrides `ExcludeContractTypes` for this level                                                                                |
-| `ExcludeContractTypes`             | Optional  | No contract types  | `["Assasinate", "CaptureBase"]` would remove these two contract types from the entire list of available contract types. <br /><br /> `[]` would fallback to default | Allows you to explicitly exclude boundary changes for all teams for the specified contract types. Not used if `IncludeContractTypes` is set |
-| `IncreaseBoundarySizeByPercentage` | Optional  | `0.2`              | `0.1` 10%, `1` max size                                                                                                                                             | Percentage of the current boundary to increase the boundary by                                                                              |
-| `Overrides`                        | Optional  | N/A                | N/A                                                                                                                                                                 | Allows for finer grained control of the size increase                                                                                       |
+| Path                               | Required? | Default (C# / `settings.json`)                                                      | Example                                   | Details                                                                                                               |
+| ---------------------------------- | --------- | ----------------------------------------------------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Enable`                           | Optional  | `true`                                                                              | `true` or `false`                         | Enables or disables Extended Boundaries.                                                                              |
+| `EnableForFlashpoints`             | Optional  | `true`                                                                              | `true` or `false`                         | Enables Extended Boundaries for Flashpoints if `EnableFlashpointOverrides` is `true`.                                 |
+| `EnableForStory`                   | Optional  | `false`                                                                             | `true` or `false`                         | Enables Extended Boundaries for Story contracts if `EnableStoryOverrides` is `true`.                                  |
+| `IncludeContractTypes`             | Optional  | `[]` (All contract types)                                                           | `["Rescue", "DestroyBase"]`               | When non-empty, limits boundary expansion to only the listed contract types and overrides `ExcludeContractTypes`.     |
+| `ExcludeContractTypes`             | Optional  | `[]` / `["SoloDuel", "DuoDuel", "HoldTheLine", "GuerillaWarfare", "ArtilleryAssault"]` | `["Assassinate", "CaptureBase"]`       | Excludes boundary expansion on the listed contract types. Ignored if `IncludeContractTypes` is set.                   |
+| `IncreaseBoundarySizeByPercentage` | Optional  | `0.2` / `0.3`                                                                       | `0.1` (10%), `0.3` (30%), `1` (max size)  | Fraction of the current boundary size to grow by. In v2, values above `0.75` expand to the full playable map area.    |
+| `Version`                          | Optional  | `2`                                                                                 | `2` (default) or `1` (legacy)             | Selects boundary growth logic (`2` = improved v2 per-edge clamping; `1` = legacy v1 behaviour).                       |
+| `Overrides`                        | Optional  | `[]`                                                                                | See below                                 | Map- and contract-type-specific boundary size overrides.                                                              |
 
 ### Overrides
 
-| Path                               | Required? | Default | Details                                      |
-| ---------------------------------- | --------- | ------- | -------------------------------------------- |
-| `MapId`                            | Optional  | N/A     | Map Id to use with contract type combination |
-| `ContractTypeName`                 | Optional  | N/A     | Contract Type Name to use with Map Id        |
-| `IncreaseBoundarySizeByPercentage` | Optional  | N/A     | Override for the percentage                  |
+| Path                               | Required? | Default | Details                                           |
+| ---------------------------------- | --------- | ------- | ------------------------------------------------- |
+| `MapId`                            | Optional  | N/A     | Map ID to match (alone or with `ContractTypeName`). |
+| `ContractTypeName`                 | Optional  | N/A     | Contract type name to match (alone or with `MapId`). |
+| `IncreaseBoundarySizeByPercentage` | Optional  | `0.2`   | Override for the boundary growth percentage.      |
+
+Extended Boundaries can also be overridden per contract (`Enable`, `IncreaseBoundarySizeByPercentage` and `Version`) in a [Per-Contract Override](/mission-control/features/per-contract-overrides/).
