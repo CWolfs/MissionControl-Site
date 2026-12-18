@@ -96,5 +96,5 @@ Before uploading your release:
 
 1. Test on a clean **BATTLETECH 1.9.1** install with only **ModTek** (v3.0+, v4.x recommended), **Mission Control v1.6.0+** and your packaged zip (no Designer installed).
 2. Confirm no reserved-ID clash popup appears on the main menu and no errors appear in `Mods/.modtek/battletech_log.txt` or `Mods/MissionControl/output.log`.
-3. Play each custom contract type through to completion, and test **saving and reloading mid-mission** to verify custom objectives, regions, delays, tags and relationship changes restore cleanly.
+3. Play each custom contract type through to completion to verify objectives, spawns, triggers, dialogue and rewards work end to end.
 4. State clearly on your mod page that players need **ModTek v3.0+ (v4.x recommended)** and **Mission Control v1.6.0 or later**.
