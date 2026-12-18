@@ -30,9 +30,9 @@ const propStudio = await latestRelease(downloads.propStudio)
           <h3>Mission Control</h3>
           <p class="download-version">Version {player.version}</p>
           <ol>
-            <li>Install <a href={links.modtek} target="_blank" rel="noopener">ModTek</a>.</li>
-            <li>Unzip into <code>BATTLETECH/Mods/</code>.</li>
-            <li>Launch BattleTech and check Mission Control is enabled.</li>
+            <li>Install <a href={links.modtek} target="_blank" rel="noopener">ModTek</a></li>
+            <li>Unzip into <code>BATTLETECH/Mods/</code></li>
+            <li>Launch BattleTech and check Mission Control is enabled</li>
           </ol>
           <div class="actions">
             <LinkButton href={player.url} variant="mc" icon="download">Download Mission Control</LinkButton>
@@ -41,13 +41,13 @@ const propStudio = await latestRelease(downloads.propStudio)
         </article>
 
         <article class="card download product-designer" id="creator">
-          <p class="product-for" style="color: var(--designer)">For creators</p>
+          <p class="product-for" style="color: var(--designer)">For modders</p>
           <h3>Designer</h3>
           <p class="download-version">Version {creator.version} · needs Mission Control</p>
           <ol>
-            <li>Install ModTek and Mission Control as above.</li>
-            <li>Unzip Designer into <code>BATTLETECH/Mods/</code>.</li>
-            <li>Copy <code>user.settings.json.example</code> to <code>user.settings.json</code> and point <code>DataDirectory</code> at your own mod's folder.</li>
+            <li>Install ModTek and Mission Control as above</li>
+            <li>Unzip Designer into <code>BATTLETECH/Mods/</code></li>
+            <li>Copy <code>user.settings.json.example</code> to <code>user.settings.json</code> and point <code>DataDirectory</code> at your own mod's folder</li>
           </ol>
           <div class="actions">
             <LinkButton href={creator.url} variant="designer" icon="download">Download Designer</LinkButton>
@@ -56,13 +56,13 @@ const propStudio = await latestRelease(downloads.propStudio)
         </article>
 
         <article class="card download product-designer" id="prop-studio">
-          <p class="product-for" style="color: var(--designer)">For creators · optional</p>
+          <p class="product-for" style="color: var(--designer)">For modders · optional</p>
           <h3>MC Prop Studio</h3>
           <p class="download-version">Version {propStudio.version} · Windows x64 desktop app</p>
           <ol>
-            <li>Extract the zip anywhere on your PC and run <code>Designer-Prop-Studio.exe</code>.</li>
-            <li>Open Settings to confirm your auto-detected <code>BattleTech_Data</code> path and pick your mod's <code>mcData/props</code> folder.</li>
-            <li>Import <code>.glb</code>, <code>.gltf</code>, <code>.obj</code> or <code>.zip</code> models and save straight to your mod.</li>
+            <li>Extract the zip anywhere on your PC and run <code>Designer-Prop-Studio.exe</code></li>
+            <li>Open Settings to confirm your auto-detected <code>BattleTech_Data</code> path and pick your mod's <code>mcData/props</code> folder</li>
+            <li>Import <code>.glb</code>, <code>.gltf</code>, <code>.obj</code> or <code>.zip</code> models and save straight to your mod</li>
           </ol>
           <div class="actions">
             <LinkButton href={propStudio.url} variant="designer" icon="download">Download Prop Studio</LinkButton>

@@ -4,6 +4,8 @@ audit: pending
 ---
 A Per-Contract override, named this way to avoid confusion with the vanilla BT `ContractOverride` (contract json), is an MC setting override file for individual contracts. This allows you to override specific MC settings for special procedural or flashpoint contracts.
 
+For adding Mission Control tags, consecutive-drop settings or custom metadata directly inside a BattleTech `ContractOverride` JSON file itself, see [Contract JSON (`MissionControl` Object)](/mission-control/features/contract-json-data/).
+
 The per-contrat overrides are stored in `MissionControl/config/Contracts` and `MissionControl/config/Flashpoints`. These folders are effectively the same and are both supported purely for an organisational reason. You could just have the `Contracts` folder if that better fits your needs.
 
 If specific property is not defined, the usual settings will take effect.

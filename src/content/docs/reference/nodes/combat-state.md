@@ -88,7 +88,7 @@ If `WatchedObjectiveGuids` is empty or any configured watched GUID cannot be res
 
 This node carries over the player lance's ending combat state from the previous SimGame contract into the current encounter - including front/rear armour, internal structure, blown-off limbs (collapsed visuals, attachments, headlights, jumpjets, leg-limp animations and stability penalties), component damage, box and internal ammunition, heat and non-lethal pilot injuries.
 
-Pair this node on a follow-up contract with the [`QueueNextContract`](/reference/results/queue-next-contract-result/) result on the preceding contract for seamless multi-stage missions. Mission Control also supports a scoped `"MissionControl"` object directly inside a vanilla `ContractOverride` JSON (without subclassing `ContractOverride`, keeping BTA/RT/BEX compatibility intact):
+Pair this node on a follow-up contract with the [`QueueNextContract`](/reference/results/queue-next-contract-result/) result on the preceding contract for seamless multi-stage missions. Mission Control also supports a scoped [`"MissionControl"` object](/mission-control/features/contract-json-data/) directly inside a vanilla `ContractOverride` JSON (without subclassing `ContractOverride`, keeping BTA/RT/BEX compatibility intact):
 
 ```json
 "MissionControl": {

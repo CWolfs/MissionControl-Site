@@ -26,6 +26,10 @@ const path = Astro.url.pathname
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icons.discord}></path></svg>
       Discord
     </a>
+    <a class="site-nav-discord" href={links.buyMeACoffee} target="_blank" rel="noopener" title="Buy me a coffee">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icons.coffee}></path></svg>
+      Support
+    </a>
   </div>
 
   {/* Narrow screens: a menu button. A closed <details> hides its content, so it only wraps the mobile copy. */}
@@ -44,6 +48,10 @@ const path = Astro.url.pathname
       <a class="site-nav-discord" href={links.discord} target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icons.discord}></path></svg>
         Discord
+      </a>
+      <a class="site-nav-discord" href={links.buyMeACoffee} target="_blank" rel="noopener" title="Buy me a coffee">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icons.coffee}></path></svg>
+        Support
       </a>
     </div>
   </details>

@@ -84,4 +84,4 @@ With `DeveloperMode` enabled, Mission Control pops up clear in-game warnings if 
 
 - Learn how to package and share your mod in [Shipping Your Contract Types](/designer/shipping/).
 - Dress your map with vanilla or custom 3D props using [Props & Buildings](/designer/guides/props-and-buildings/) and [MC Prop Studio](/designer/prop-studio/overview/).
-- Explore all nodes, triggers, results and conditionals in the [Reference](/reference/nodes/).
+- Explore all nodes, triggers, results and conditionals in the [Reference](/reference/contract-type-builds/overview/).

@@ -41,7 +41,7 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
 - [Contract Builder: `CarryOverLanceState`, `QueueNextContract` and Scoped `ContractOverride` Data](https://github.com/CWolfs/MissionControl/issues/749)
   - [`CarryOverLanceState`](/reference/nodes/combat-state/#carryoverlancestate) node carries surviving player 'Mech armour, structure, blown-off limbs (including collapsed meshes, attachments, jumpjets and limp animations), component damage, ammo, heat and pilot injuries into a follow-up contract
   - [`QueueNextContract`](/reference/results/queue-next-contract-result/) trigger result queues a follow-up contract override immediately on contract resolution, skipping the Argo view and between-stage repair/training popups (with BiggerDrops / CustomUnits >4-unit support)
-  - Generic scoped `"MissionControl": { ... }` JSON data store on `ContractOverride` without subclassing (BTA/RT/BEX safe)
+  - Generic scoped [`"MissionControl": { ... }` JSON data store](/mission-control/features/contract-json-data/) on `ContractOverride` without subclassing (BTA/RT/BEX safe)
 - [AI: Custom Behaviour Tree Registry and `BreakthroughAITree`](https://github.com/CWolfs/MissionControl/issues/754)
   - Registers custom AI behaviour trees by name and ID for use with `SetAIBehaviourTree` and `SetBehaviourTree`
   - Ships with [`BreakthroughAITree`](/mission-control/features/ai-behaviours/#breakthrough-ai-breakthroughaitree) (ID `1000`), built on top of `CoreAI_BT` so units march along a route with opportunistic ranged fire before releasing to `free_engage` once they complete it

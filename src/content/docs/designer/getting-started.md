@@ -7,7 +7,7 @@ sidebar:
 
 Designer is an in-game editor that runs inside BattleTech. It lets you create contract types visually on real maps and writes the JSONC build files, encounter layers and contract override templates that Mission Control loads at runtime.
 
-:::note[Use a clean creator setup]
+:::note[Use a clean modder setup]
 Designer patches BattleTech's main menu and switches into its own editing scene. Keep it in a clean BattleTech install (or disable it in your mod list when you switch back to normal gameplay or large overhaul modpacks).
 :::
 
