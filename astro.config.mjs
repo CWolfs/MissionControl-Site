@@ -23,7 +23,7 @@ export default defineConfig({
       ],
       social: [
         { icon: 'discord', label: 'Discord', href: links.discord },
-        { icon: 'patreon', label: 'Patreon', href: links.patreon },
+        { icon: 'heart', label: 'Buy me a coffee', href: links.buyMeACoffee },
         { icon: 'github', label: 'GitHub', href: links.githubMissionControl },
       ],
       editLink: { baseUrl: 'https://github.com/CWolfs/MissionControl-Site/edit/master/' },

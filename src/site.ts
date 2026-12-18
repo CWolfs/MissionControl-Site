@@ -11,7 +11,8 @@ export const site = {
 
 export const links = {
   discord: 'https://discord.gg/22raTJh',
-  patreon: 'https://www.patreon.com/cwolfs',
+  buyMeACoffee: 'https://buymeacoffee.com/nflgcrs',
+  // patreon: 'https://www.patreon.com/cwolfs',
   githubMissionControl: 'https://github.com/CWolfs/MissionControl',
   githubDesigner: 'https://github.com/CWolfs/Designer',
   githubPropStudio: 'https://github.com/CWolfs/Designer-Prop-Studio',
