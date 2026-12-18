@@ -6,7 +6,7 @@ A Per-Contract override, named this way to avoid confusion with the vanilla BT `
 
 For adding Mission Control tags, consecutive-drop settings or custom metadata directly inside a BattleTech `ContractOverride` JSON file itself, see [Contract JSON (`MissionControl` Object)](/mission-control/features/contract-json-data/).
 
-The per-contrat overrides are stored in `MissionControl/config/Contracts` and `MissionControl/config/Flashpoints`. These folders are effectively the same and are both supported purely for an organisational reason. You could just have the `Contracts` folder if that better fits your needs.
+Per-contract overrides can be stored in `MissionControl/config/Contracts/` and `MissionControl/config/Flashpoints/`, or inside your own mod's [`mcData/config/Contracts/` and `mcData/config/Flashpoints/`](/mission-control/features/custom-data/) folders. The `Contracts` and `Flashpoints` folders behave identically and are both supported purely for organisation - you can put everything under `Contracts` if that fits your mod better.
 
 If specific property is not defined, the usual settings will take effect.
 

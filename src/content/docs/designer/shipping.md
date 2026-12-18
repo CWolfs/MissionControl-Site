@@ -5,7 +5,7 @@ sidebar:
   order: 10
 ---
 
-Since Mission Control v1.6.0, players no longer need to copy anything into the `MissionControl` folder. Your contract type builds, encounter layers, overrides, portraits and custom props live inside **your own mod folder**, and Mission Control automatically discovers your `mcData` folder at startup.
+Since Mission Control v1.6.0, players no longer need to copy anything into the `MissionControl` folder. Your contract type builds, encounter layers, overrides, portraits and custom props live inside **your own mod folder**, and Mission Control automatically discovers your [`mcData` folder](/mission-control/features/custom-data/) at startup.
 
 ## Mod folder layout
 
@@ -20,11 +20,16 @@ MyMod/
 │   │   └── MyMod_AmbushRaid/
 │   │       ├── common.jsonc
 │   │       └── MyMod_AmbushRaid_Desert.jsonc
-│   └── props/                         # Optional: custom props from MC Prop Studio
-│       ├── models/
-│       ├── buildings/
-│       ├── structures/
-│       └── destructibles/
+│   ├── props/                         # Optional: custom props from MC Prop Studio or AssetBundles
+│   │   ├── models/
+│   │   ├── buildings/
+│   │   ├── structures/
+│   │   ├── destructibles/
+│   │   ├── dropships/
+│   │   └── decals/
+│   └── config/                        # Optional: per-contract MC setting overrides
+│       ├── Contracts/
+│       └── Flashpoints/
 ├── overrides/
 │   ├── enums/
 │   │   └── ContractType.json          # Custom contract type enum entries

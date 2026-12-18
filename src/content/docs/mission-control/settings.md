@@ -324,6 +324,8 @@ See [Dynamic Withdraw Docs](/mission-control/features/dynamic-withdraw/)
 
 ### Custom Data
 
+See [Custom Data (`mcData`)](/mission-control/features/custom-data/) for the full folder layout and supported data types.
+
 | Path       | Default                 | Example                                         | Details |
 | ---------- | ----------------------- | ----------------------------------------------- | ------- |
 | Search     | `true`                  | `true` or `false`                               | Scans other mod folders for an `mcData` directory containing custom contract type builds, overrides, portraits and props |

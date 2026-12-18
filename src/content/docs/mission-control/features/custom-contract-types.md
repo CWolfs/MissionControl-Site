@@ -37,7 +37,9 @@ Custom contract types do not need to be copied into `Mods/MissionControl/`. When
 
 - `mcData/contractTypeBuilds/<ContractTypeKey>/` (`common.jsonc` and per-map `<map>.jsonc` files)
 - `mcData/contractTypeBuilds/reserved-ids.json` (checked on startup to warn if two mods claim clashing `ContractType` IDs)
-- `mcData/props/`, per-contract overrides and portraits
+- `mcData/props/`, per-contract overrides (`mcData/config/Contracts/` & `Flashpoints/`) and mod-relative portraits
+
+See [Custom Data (`mcData`)](/mission-control/features/custom-data/) for the full directory layout and search settings.
 
 ## Contract Type Build Files
 
