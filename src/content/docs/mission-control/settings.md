@@ -331,9 +331,17 @@ See [Dynamic Withdraw Docs](/mission-control/features/dynamic-withdraw/)
 
 ### Contract Types
 
+You can exclude **any** procedural contract type from contract generation - vanilla BattleTech types, Mission Control's bundled custom types, or custom contract types added by other mods - by listing its internal name in `ContractTypes.ExcludeContractTypes` (in `settings.json`, `settings.modpack.json`, or `settings.user.json`):
+
+```json
+"ContractTypes": {
+  "ExcludeContractTypes": ["SoloDuel", "Blackout", "CaptureEscort"]
+}
+```
+
 | Path                 | Default | Example                                     | Details |
 | -------------------- | ------- | ------------------------------------------- | ------- |
-| ExcludeContractTypes | `[]`    | `["SoloDuel", "Blackout", "CaptureEscort"]` | Excludes the listed contract types (vanilla or custom, including custom contract types added by other mods) from generating procedurally on local system contract boards and new travel breadcrumbs. Uses internal contract type names (case-insensitive). Existing saves, saved travel breadcrumbs, mid-combat saves, Flashpoints and story missions are unaffected. Overriding this in `settings.modpack.json` or `settings.user.json` replaces the list (use `[]` in `settings.user.json` to clear modpack exclusions) |
+| ExcludeContractTypes | `[]`    | `["SoloDuel", "Blackout", "CaptureEscort"]` | Excludes any listed procedural contract type (vanilla, Mission Control's, or custom types added by other mods) from generating on local system contract boards and new travel breadcrumbs. Uses internal contract type names (case-insensitive). Existing saves, saved travel breadcrumbs, mid-combat saves, Flashpoints and story missions are unaffected. Overriding this in `settings.modpack.json` or `settings.user.json` replaces the list (use `[]` in `settings.user.json` to clear modpack exclusions) |
 
 ### Custom Contract Types
 

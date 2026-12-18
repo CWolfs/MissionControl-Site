@@ -29,7 +29,7 @@ Every prop model (`mcData/props/models/<Category>/<Key>/model.json`) comes from 
 2. **Vanilla `GameData` Props**
    Reads original HBS BattleTech meshes, prefabs, materials and destruction setups straight out of `BattleTech_Data` via `BTAssetReader` - no bundle extraction or redistribution required.
 3. **Unity AssetBundles (`*-bundle`)**
-   Optional legacy/advanced path built with `Designer-Prop-Bundler` (Unity 2018.4.36f1) - only needed if a prop requires custom Unity shaders, animations or bespoke particle VFX that cannot be represented in `.glb` + `model.json`.
+   Full support for custom props built as Unity 2018.4 AssetBundles (meshes, LODs, colliders, custom materials, shaders, textures, ruin shells, pre-fractured split prefabs and decals). Useful when you already work in Unity or need custom Unity shaders, animations or pre-fractured prefabs that go beyond `.glb` + `model.json` - see [Creating Custom Props with Unity AssetBundles](#creating-custom-props-with-unity-assetbundles) below.
 
 ## Placing Props in Designer
 
@@ -51,3 +51,106 @@ If you are importing your own 3D models or customising existing props, work thro
 - **[Materials, Shaders & Textures](/designer/prop-studio/materials-and-textures/)** - `BattleTech Standard` materials, vanilla material browser with Customise Copy, loose `local:textures/...` custom images and special Glass / Destruction materials.
 - **[Destruction, Lights & Building Details](/designer/prop-studio/destruction-lights-details/)** - procedural fracturing, Auto-Stump ruin shells, live Exploded and Test Destroy physics previews, `BTLight` placement, surface-snapped Decals and Attached Flimsies.
 - **[Saving, Validation, File Layout & CLI](/designer/prop-studio/saving-validation-and-cli/)** - `mcData/props/` directory structure, automatic WebP-to-PNG and texture-cap optimisation, mod validation and headless CLI batch commands.
+
+## Creating Custom Props with Unity AssetBundles
+
+You can also author custom props directly as Unity AssetBundles instead of (or alongside) `.glb`/`.obj` files. Mission Control loads bundled meshes, materials, shaders, textures, custom ruin shells, pre-fractured split prefabs and decals automatically from your mod's `mcData/props/` folder.
+
+### 1. Build the AssetBundle in Unity 2018.4
+
+BattleTech runs on Unity 2018.4, so build your bundle with **Unity 2018.4** (for example, `2018.4.36f1`) targeting **Standalone Windows 64-bit** (`BuildTarget.StandaloneWindows64`).
+
+- **Bundle filename**: the output bundle filename **must end in `-bundle`** (for example, `prop-model-my-tower-bundle`). Mission Control auto-discovers any `*-bundle` file sitting in the model's folder.
+- **Mesh import settings**: enable **Read/Write Enabled** on every mesh you want to use for a `MeshCollider`, pivot adjustment (`PivotMode`), Fit transforms (`TargetHeight`, `RotationOffset`, `PositionOffset`) or procedural destruction fracturing. If a collider mesh is not readable, Mission Control falls back to a bounding `BoxCollider`.
+- **Asset names inside the bundle**: pick a base name (which goes in `"Mesh"` in `model.json`) and name the assets inside your AssetBundle using these suffixes:
+
+| Asset in bundle | Type | Required? | Purpose |
+| --- | --- | --- | --- |
+| `<Mesh>_LOD0` | `Mesh` | Yes (or single-mesh `<Mesh>`) | Primary visible mesh |
+| `<Mesh>_COL` | `Mesh` | Optional | Collision and selection raycast mesh (falls back to `<Mesh>_LOD0` if omitted) |
+| `<Mesh>_LOD1`, `<Mesh>_LOD2` | `Mesh` | Optional | Lower-detail distance LOD meshes (`LOD2` requires `LOD1`) |
+| `<Mesh>` | `Mesh` | Alternative | Single-mesh shorthand for simple or flimsy props when neither `_LOD0` nor `_COL` exists |
+| `<Mesh>_glass` | `Mesh` | Optional | Separate glass mesh for Buildings |
+| `<Mesh>_shell` / `<Mesh>_shell_COL` | `Mesh` | When `"HasCustomShell": true` | Custom destroyed ruin shell mesh and optional shell collider |
+| `<Mesh>_generic_static_destruct_split` | `GameObject` prefab | When `"HasCustomSplits": true` | Pre-fractured split prefab whose child meshes become physics debris on destruction |
+
+### 2. Place the Bundle and `model.json` in Your Mod
+
+Put the `*-bundle` file and a `model.json` together under `mcData/props/models/<Category>/<ModelKey>/`:
+
+```text
+<YourMod>/mcData/props/
+├── models/
+│   └── Military/
+│       └── MyCustomTower/
+│           ├── model.json
+│           └── prop-model-my-custom-tower-bundle
+└── buildings/                       # or structures/ or destructibles/
+    └── Military/
+        ├── MyCustomTower.json
+        └── MyCustomTower.png        # Optional 256×256 thumbnail for Designer
+```
+
+Example `model.json`:
+
+```json
+{
+  "Key": "MyCustomTower",
+  "AssetSource": "Bundle",
+  "IsMeshInBundle": true,
+  "Mesh": "myCustomTower",
+  "Materials": [
+    {
+      "Name": "myBundledMetalMaterial"
+    },
+    {
+      "Name": "envMatStct_concrete_generic"
+    }
+  ],
+  "PivotMode": "Bottom",
+  "DestructibleSize": "large",
+  "DestructibleMaterial": "metal",
+  "FlimsyDestructibleType": "largeMetal"
+}
+```
+
+- **Sharing one bundle across multiple models**: set `"BundleOverride": "my-shared-props-bundle"` in `model.json` instead of duplicating the bundle file; Mission Control searches all subfolders under `models/` for that filename.
+- **Materials, shaders and textures**: each entry in `"Materials"` maps in order to a submesh on `<Mesh>_LOD0`. Mission Control checks your prop's AssetBundle first for a bundled `Material` matching `"Name"`, then falls back to vanilla BattleTech materials (so you can freely mix custom bundled materials with vanilla ones like `envMatStct_concrete_generic`). You can also build a material dynamically by setting `"Shader"` and `"MaterialProperties"` (`<prop>.texture`, `<prop>.color`, `<prop>.float`, `<prop>.int`, `<prop>.vector`, `<prop>.texturescale`, `<prop>.textureoffset`, `shaderwords`) - bundled `Shader` and `Texture` assets are resolved first before checking game data.
+- **Custom splits and ruin shells**: omit `HasCustomSplits` / `HasCustomShell` to let Mission Control generate procedural destruction chunks and rubble automatically, or set `"HasCustomSplits": true` and/or `"HasCustomShell": true` to use your bundled split prefab and shell meshes.
+
+### 3. Add the Prop Definition JSON
+
+Create the matching prop JSON referencing `"MainModel"` under `buildings/`, `structures/` or `destructibles/`.
+
+For a destructible **Building** (`mcData/props/buildings/Military/MyCustomTower.json`):
+
+```json
+{
+  "Key": "MyCustomTower",
+  "BuildingDefID": "buildingdef_GenericMediumBuilding",
+  "MainModel": "MyCustomTower"
+}
+```
+
+For an indestructible **Structure** (`mcData/props/structures/Military/MyCustomTower.json`), omit `BuildingDefID`:
+
+```json
+{
+  "Key": "MyCustomTower",
+  "MainModel": "MyCustomTower"
+}
+```
+
+For a **Destructible** (`mcData/props/destructibles/Military/MyCustomCrate.json`), add `"Mass"` (and optional `"IsLargePiece"`):
+
+```json
+{
+  "Key": "MyCustomCrate",
+  "MainModel": "MyCustomCrate",
+  "Mass": 1000
+}
+```
+
+:::note[Bundled Decals]
+Custom decals work the same way: place a `*-bundle` containing your decal material, shader or texture next to your decal definition JSON under `mcData/props/decals/<Category>/` and reference its asset names in the decal's `"Material"` block.
+:::
