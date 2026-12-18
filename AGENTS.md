@@ -6,7 +6,7 @@ Always use British (UK) English in all copy.
 
 ## Stack
 
-- Astro + Starlight. Static output in `dist/`, deployed to Cloudflare Pages (build `npm run build`, output `dist`).
+- Astro + Starlight. Static output in `dist/`, deployed to Cloudflare Workers (Static Assets) via `wrangler.jsonc` (build `npm run build`, deploy `npx wrangler deploy`, `NODE_VERSION=22`).
 - Marketing pages are plain Astro pages in `src/pages/` using `src/layouts/Marketing.astro`: `/`, `/mission-control`, `/designer`, `/docs`, `/download`.
 - Everything else is Starlight docs in `src/content/docs/`. The sidebar is set in `astro.config.mjs`.
 - Dark only. Shared tokens are in `src/styles/tokens.css`. Mission Control is amber (`--mc`), Designer is cyan (`--designer`). `src/styles/starlight.css` maps the tokens onto Starlight, and `src/styles/marketing.css` styles the marketing pages.
