@@ -23,8 +23,8 @@ Prop Studio authors all three placeable prop types supported by Mission Control 
 
 1. Download the latest Windows x64 zip from the [Designer-Prop-Studio releases page](https://github.com/CWolfs/Designer-Prop-Studio/releases) and extract it anywhere on your machine.
 2. Run `Designer-Prop-Studio.exe`.
-3. Click the **Settings** gear icon in the top-right of the app bar and set two paths:
-   - **BattleTech_Data folder** - your BattleTech install's `BattleTech_Data` directory (for example, `D:/Program Files (x86)/Steam/steamapps/common/BATTLETECH/BattleTech_Data`). Prop Studio indexes vanilla meshes, shaders, materials, textures, `BuildingDef`s and real BattleTech mechs directly from it in the background.
+3. Click the **Settings** gear icon in the top-right of the app bar to check or set your paths:
+   - **BattleTech_Data folder** - Prop Studio auto-detects your BattleTech install's `BattleTech_Data` directory on first launch (you can change it manually here if needed). It indexes vanilla meshes, shaders, materials, textures, `BuildingDef`s and real BattleTech mechs directly from it in the background.
    - **Target mod props folder** - your mod's `mcData/props` directory (for example, `.../BATTLETECH/Mods/MyMod/mcData/props`). If the folder does not exist yet, Prop Studio creates it automatically when you save your first prop.
 
 :::tip

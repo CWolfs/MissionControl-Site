@@ -34,7 +34,7 @@ The bundled Blackout contract type builds have been re-saved by the Designer so 
   - Import custom `.glb`, `.gltf`, `.obj` or `.zip` 3D models (or customise existing vanilla props) without needing Unity 2018.4, DinoFracture or hand-written JSON
   - Scale props against real BattleTech mechs and 24m hexes, auto-generate LODs, assign vanilla BattleTech materials or loose custom textures, place `BTLight` sources, decals and attached flimsies, and preview procedural building destruction live
   - Saves straight to a mod's `mcData/props` folder with preview thumbnails for Designer - see the [MC Prop Studio documentation](/designer/prop-studio/overview/) to get started
-- [Three new bundled procedural custom contract types](/mission-control/content/procedural-contract-types/)
+- [Three new bundled procedural custom contract types](/mission-control/content/procedural-contract-types/) (with dedicated `EncounterRules` supporting layout-preserving Random Spawns and Additional Lances across all 21 maps)
   - **Artillery Assault** (6 maps) - push through powered turret defences and active artillery fire zones to knock out enemy batteries
   - **Guerilla Warfare** (7 maps) - tonnage-capped hit-and-run raids across multiple sites with decoys, traps and a roaming hunter lance
   - **Hold the Line** (8 maps) - defend choke points against advancing enemy columns pushing for a breakthrough under artillery support
@@ -297,16 +297,18 @@ This is a big update so replacing the whole folder is the safest approach. Make 
 
 Edit `settings.json` (and/or your `settings.user.json` / `settings.modpack.json` overrides) with the following:
 
-#### Under `AdditionalLances` add:
+#### Under `AdditionalLances` update and add:
 
 ```json
+"ExcludeFromAutocomplete": ["DefendBase", "FireMission", "HoldTheLine", "GuerillaWarfare", "ArtilleryAssault"],
 "FactionOverrides": {},
 "LanceSizeOverrides": {}
 ```
 
-#### Under `ExtendedBoundaries` add:
+#### Under `ExtendedBoundaries` update and add:
 
 ```json
+"ExcludeContractTypes": ["SoloDuel", "DuoDuel", "HoldTheLine", "GuerillaWarfare", "ArtilleryAssault"],
 "Version": 2,
 ```
 

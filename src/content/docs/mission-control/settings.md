@@ -57,7 +57,7 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
     "EnableForStory": false,
     "ExcludeContractTypes": ["SoloDuel", "DuoDuel"],
     "IsPrimaryObjectiveIn": ["SimpleBattle", "CaptureBase"],
-    "ExcludeFromAutocomplete": ["DefendBase", "FireMission"],
+    "ExcludeFromAutocomplete": ["DefendBase", "FireMission", "HoldTheLine", "GuerillaWarfare", "ArtilleryAssault"],
     "HideObjective": true,
     "ShowObjectiveOnLanceDetected": true,
     "AlwaysDisplayHiddenObjectiveIfPrimary": false,
@@ -113,7 +113,7 @@ settings.user.json --overrides--> settings.modpack.json --overrides--> settings.
     "Enable": true,
     "EnableForFlashpoints": true,
     "EnableForStory": false,
-    "ExcludeContractTypes": ["SoloDuel", "DuoDuel"],
+    "ExcludeContractTypes": ["SoloDuel", "DuoDuel", "HoldTheLine", "GuerillaWarfare", "ArtilleryAssault"],
     "IncreaseBoundarySizeByPercentage": 0.3,
     "Version": 2,
     "Overrides": [
